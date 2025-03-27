@@ -1,6 +1,7 @@
-const fs = require("fs");
-const { htmlProps, svgProps, voids, types, typesByElement, reserved } = require("./consts");
-const changeCase = require('change-case')
+import fs from "fs";
+import { htmlProps, svgElementAttributes, voids, types, typesByElement, reserved } from "./consts.js";
+import * as changeCase from "change-case";
+
 const htmlGenFile = "../src/React/Basic/DOM/Generated.purs";
 const htmlSimplifiedGenFile = "../src/React/Basic/DOM/Simplified/Generated.purs";
 const svgGenFile = "../src/React/Basic/DOM/SVG.purs";
@@ -25,7 +26,6 @@ import React.Basic.DOM.Internal (CSS, unsafeCreateDOMComponent)
 import React.Basic.Events (EventHandler)
 import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Node)
-
 `;
 
 const simplifiedHtmlHeader = `${warningHeader}
@@ -42,7 +42,6 @@ import React.Basic.Events (EventHandler)
 import Record as Record
 import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Node)
-
 `;
 
 const propType = (e, p) => {
@@ -68,7 +67,6 @@ import React.Basic (JSX, ReactComponent, Ref, element)
 import React.Basic.DOM.Internal (SharedSVGProps, unsafeCreateDOMComponent)
 import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Node)
-
 `;
 
 const ignoredSvgPropKeys = [
@@ -83,7 +81,7 @@ const ignoredSvgPropKeys = [
 ]
 
 const camelCaseSvgProps = Object.fromEntries(
-  Object.entries(svgProps.svgElementAttributes)
+  Object.entries(svgElementAttributes)
     .filter(([elName]) => !ignoredSvgPropKeys.includes(elName)) // Exclude ignored keys
     .map(([elName, attrs]) => [
       elName,
@@ -114,39 +112,38 @@ const generatePropTypes = (elements, props, sharedPropType) =>
     const propType = sharedPropType ? `(${sharedPropType} Props_${e})` : `Props_${e}`
 
     return `
-    type Props_${e} =${printRecord(e,
-      ( noChildren
-        ? reactProps
-        : reactProps.concat("children")
-      )
-        .concat(props[e] || [], props["*"] || [])
-        .sort()
-    )}
+type Props_${e} =${printRecord(e,
+  ( noChildren
+    ? reactProps
+    : reactProps.concat("children")
+  )
+    .concat(props[e] || [], props["*"] || [])
+    .sort()
+)}
 
-    ${symbol}
-      :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
-      => Record attrs
-      -> JSX
-    ${symbol} = element ${symbol}'${
-      noChildren
-        ? ""
-        : `
+${symbol}
+  :: forall attrs attrs_
+   . Union attrs attrs_ ${propType}
+  => Record attrs
+  -> JSX
+${symbol} = element ${symbol}'${
+  noChildren
+    ? ""
+    : `
 
-    ${e}_ :: Array JSX -> JSX
-    ${e}_ children = ${symbol} { children }`
-    }
+${e}_ :: Array JSX -> JSX
+${e}_ children = ${symbol} { children }`
+}
 
-    ${symbol}'
-      :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
-      => ReactComponent (Record attrs)
-    ${symbol}' = unsafeCoerce _${e}'
+${symbol}'
+  :: forall attrs attrs_
+   . Union attrs attrs_ ${propType}
+  => ReactComponent (Record attrs)
+${symbol}' = unsafeCoerce _${e}'
 
-    _${e}'
-      :: ReactComponent (Record ${propType})
-    _${e}' = unsafePerformEffect (unsafeCreateDOMComponent "${e}")
-`;
+_${e}'
+  :: ReactComponent (Record ${propType})
+_${e}' = unsafePerformEffect (unsafeCreateDOMComponent "${e}")`;
   }).map(x => x.replace(/^\n\ {4}/, "").replace(/\n\ {4}/g, "\n"))
   .join("\n");
 
@@ -158,40 +155,39 @@ const generatePropTypes = (elements, props, sharedPropType) =>
     const propType = sharedPropType ? `(${sharedPropType} Props_${e})` : `Props_${e}`
 
     return noChildren ? `` : `
-    type Props_${e} =${printRecord(e,
-      ( reactProps.concat("children")
-      )
-        .concat(props[e] || [], props["*"] || [])
-        .sort()
-    )}
+type Props_${e} =${printRecord(e,
+  ( reactProps.concat("children")
+  )
+    .concat(props[e] || [], props["*"] || [])
+    .sort()
+)}
 
-    ${symbol}
-      :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
-       . Union attrs attrs_ ${propType}
-      => ToJSX jsx
-      => Union (children :: Array JSX) attrsNoChildren attrsWithDuplicate
-      => Nub (children :: Array JSX | attrsNoChildren) attrs
-      => Record attrsNoChildren
-      -> jsx
-      -> JSX
-    ${symbol} props children = element _internal${symbol} propsWithChildren
-      where
-      propsWithChildren :: { | attrs }
-      propsWithChildren = Record.merge { children: toJSX children } props
+${symbol}
+  :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
+   . Union attrs attrs_ ${propType}
+  => ToJSX jsx
+  => Union (children :: Array JSX) attrsNoChildren attrsWithDuplicate
+  => Nub (children :: Array JSX | attrsNoChildren) attrs
+  => Record attrsNoChildren
+  -> jsx
+  -> JSX
+${symbol} props children = element _internal${symbol} propsWithChildren
+  where
+  propsWithChildren :: { | attrs }
+  propsWithChildren = Record.merge { children: toJSX children } props
 
-    ${symbol}' :: forall jsx. ToJSX jsx => jsx -> JSX
-    ${symbol}' = ${symbol} {}
+${symbol}' :: forall jsx. ToJSX jsx => jsx -> JSX
+${symbol}' = ${symbol} {}
 
-    _internal${symbol}
-      :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
-      => ReactComponent (Record attrs)
-    _internal${symbol} = unsafeCoerce _internal${symbol}'
+_internal${symbol}
+  :: forall attrs attrs_
+   . Union attrs attrs_ ${propType}
+  => ReactComponent (Record attrs)
+_internal${symbol} = unsafeCoerce _internal${symbol}'
 
-    _internal${symbol}'
-      :: ReactComponent (Record ${propType})
-    _internal${symbol}' = unsafePerformEffect (unsafeCreateDOMComponent "${symbol}")
-
+_internal${symbol}'
+  :: ReactComponent (Record ${propType})
+_internal${symbol}' = unsafePerformEffect (unsafeCreateDOMComponent "${symbol}")
 `;
   }).map(x => x.replace(/^\n\ {4}/, "").replace(/\n\ {4}/g, "\n"))
   .join("\n");
@@ -201,12 +197,12 @@ const htmlSimplifiedTagTypes = generateSimplifiedPropTypes(htmlProps.elements.ht
 const svgTagTypes = generatePropTypes(Object.keys(camelCaseSvgProps), camelCaseSvgProps, 'SharedSVGProps');
 
 console.log(`Writing "${htmlGenFile}" ...`);
-fs.writeFileSync(htmlGenFile, htmlHeader + htmlTagTypes);
+fs.writeFileSync(htmlGenFile, htmlHeader + htmlTagTypes + "\n");
 
 console.log(`Writing "${htmlSimplifiedGenFile}" ...`);
-fs.writeFileSync(htmlSimplifiedGenFile, simplifiedHtmlHeader + htmlSimplifiedTagTypes);
+fs.writeFileSync(htmlSimplifiedGenFile, simplifiedHtmlHeader + htmlSimplifiedTagTypes + "\n");
 
 console.log(`Writing "${svgGenFile}" ...`);
-fs.writeFileSync(svgGenFile, svgHeader + svgTagTypes);
+fs.writeFileSync(svgGenFile, svgHeader + svgTagTypes + "\n");
 
 console.log("Done.");

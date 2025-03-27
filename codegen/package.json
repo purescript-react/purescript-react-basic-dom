@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "author": "",
+  "type": "module",
   "dependencies": {
     "react-html-attributes": "^1.4.6",
     "change-case": "^5.4.4",

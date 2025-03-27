@@ -1,15 +1,19 @@
 // For now, we are using a local copy of react-html-attributes.
 // Eventually, the relative path here should be removed, and
 // the version number of react-html-attributes should be bumped.
-module.exports.htmlProps = require("./react-html-attributes");
-module.exports.svgProps = require("svg-element-attributes");
+import htmlProps from "./react-html-attributes.json" with { type: "json" };
 
-module.exports.voids = ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"];
+import { svgElementAttributes } from "svg-element-attributes";
+
+export { htmlProps, svgElementAttributes }
+
+export const voids = ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"];
+
 // The types for certain attributes differ according to their containing element.
 // These appear in the typesByElement object, using "*" as a default element
 // (required only if the default attribute type is other than `String`).
 // For clarity, it is an error for any attribute to be in both `types` and `typesByElement`.
-module.exports.typesByElement = {
+export const typesByElement = {
   "cols": {
     "textarea": "Int",
   },
@@ -23,12 +27,13 @@ module.exports.typesByElement = {
   "rows": {
     "textarea": "Int"
   },
-  "size" : {
+  "size": {
     "input": "Int",
     "select": "Int"
   }
 };
-module.exports.types = {
+
+export const types = {
   "_aria": "Object String",
   "_data": "Object String",
   "allowFullScreen": "Boolean",
@@ -156,4 +161,5 @@ module.exports.types = {
   "tabIndex": "Int",
   "unselectable": "Boolean"
 };
-module.exports.reserved = ["module", "data", "type", "newtype", "class", "instance", "where", "derive", "if", "then", "else", "case", "of"];
+
+export const reserved = ["module", "data", "type", "newtype", "class", "instance", "where", "derive", "if", "then", "else", "case", "of"];
