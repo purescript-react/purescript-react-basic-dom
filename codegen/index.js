@@ -82,15 +82,14 @@ const ignoredSvgPropKeys = [
   "tref", "color-profile", "cursor",
 ]
 
-const camelCaseSvgProps = {}
-Object.keys(svgProps).forEach(elName => {
-  if (!ignoredSvgPropKeys.includes(elName)) {
-    const elAttrs = svgProps[elName].map(changeCase.camelCase);
-    // style is already included in SharedSVGProps
-    delete elAttrs['style'];
-    camelCaseSvgProps[elName] = elAttrs;
-  }
-});
+const camelCaseSvgProps = Object.fromEntries(
+  Object.entries(svgProps)
+    .filter(([elName]) => !ignoredSvgPropKeys.includes(elName)) // Exclude ignored keys
+    .map(([elName, attrs]) => [
+      elName,
+      attrs.map(changeCase.camelCase).filter(attr => attr !== "style"), // Convert & filter immutably
+    ])
+);
 
 // The attribute list for <svg> in react-html-attributes
 // is wrong (it contains the union of the attributes of all
