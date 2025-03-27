@@ -83,7 +83,7 @@ const ignoredSvgPropKeys = [
 ]
 
 const camelCaseSvgProps = Object.fromEntries(
-  Object.entries(svgProps)
+  Object.entries(svgProps.svgElementAttributes)
     .filter(([elName]) => !ignoredSvgPropKeys.includes(elName)) // Exclude ignored keys
     .map(([elName, attrs]) => [
       elName,
