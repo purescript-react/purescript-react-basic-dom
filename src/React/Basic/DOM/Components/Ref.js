@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 
 export function mkRef(toMaybe) {
   var Ref = function(_props) {

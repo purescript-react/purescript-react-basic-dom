@@ -1,6 +1,4 @@
-"use strict";
-
-import ReactDOM from "react-dom";
+import * as ReactDOM from 'react-dom';
 
 export function renderThen(jsx) {
   return (node) => (callback) => () =>

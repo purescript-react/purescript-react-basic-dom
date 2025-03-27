@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 
 export function mergeStyles(styles) {
   return Object.assign.apply(null, [{}].concat(styles));
@@ -10,14 +10,14 @@ export function unsafeCreateDOMComponent_(createElement) {
       var data = null;
       if (props._data != null) {
         data = { _data: undefined };
-        Object.entries(props._data).forEach(function (entry) {
+        Object.entries(props._data).forEach(function(entry) {
           data["data-" + entry[0]] = entry[1];
         });
       }
       var aria = null;
       if (props._aria != null) {
         aria = { _aria: undefined };
-        Object.entries(props._aria).forEach(function (entry) {
+        Object.entries(props._aria).forEach(function(entry) {
           aria["aria-" + entry[0]] = entry[1];
         });
       }

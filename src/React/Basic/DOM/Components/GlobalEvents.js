@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 export var _passiveSupported = null;
 
 function checkPassiveSupported() {
@@ -13,7 +13,7 @@ function checkPassiveSupported() {
           }
         })
       );
-    } catch (err) {
+    } catch (_err) {
       _passiveSupported = false;
     }
   }
@@ -84,7 +84,7 @@ GlobalEvent.prototype.render = function() {
   return this.props.child;
 };
 
-export {GlobalEvent as globalEvent_};
+export { GlobalEvent as globalEvent_ };
 
 export var unsafeWindowEventTarget = (function() {
   if (typeof window === "undefined") {

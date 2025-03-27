@@ -14,15 +14,16 @@
   },
   "homepage": "https://github.com/lumihq/purescript-react-basic-dom#readme",
   "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "bower": "^1.8.12",
-    "npm-run-all": "^4.1.5",
-    "pulp": "^16.0.1",
-    "purescript": "^0.15.4",
-    "spago": "^0.20.9"
+    "@eslint/compat": "^1.2.7",
+    "@eslint/js": "^9.23.0",
+    "eslint": "^9.23.0",
+    "eslint-plugin-react": "^7.37.4",
+    "globals": "^16.0.0",
+    "npm-run-all": "^4.1.5"
   },
   "scripts": {
     "deps": "run-s deps:*",
@@ -32,6 +33,6 @@
     "build:spago": "spago build",
     "build:pulp": "pulp build -o output-pulp",
     "clean": "rm -rf .spago bower_components output output-pulp node_modules .pulp-cache .psci_modules",
-    "test": "spago -x test.dhall test"
+    "test": "spago test"
   }
 }

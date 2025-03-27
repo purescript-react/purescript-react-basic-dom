@@ -1,4 +1,4 @@
-import ReactDOMClient from "react-dom/client";
+import * as ReactDOMClient from "react-dom/client";
 
 export const createRoot = (container) => () =>
   ReactDOMClient.createRoot(container);
