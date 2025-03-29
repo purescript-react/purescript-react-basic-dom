@@ -2,6 +2,7 @@ module React.Basic.DOM.Internal where
 
 import Prelude
 import Effect (Effect)
+import Effect.Uncurried (runEffectFn2, EffectFn2)
 import React.Basic (JSX, ReactComponent, element)
 import React.Basic.Events (EventHandler)
 import Unsafe.Coerce (unsafeCoerce)
@@ -71,10 +72,11 @@ type SharedSVGProps specific
     )
 
 unsafeCreateDOMComponent :: forall props. String -> Effect (ReactComponent { | props })
-unsafeCreateDOMComponent = unsafeCreateDOMComponent_ element
+unsafeCreateDOMComponent = runEffectFn2 unsafeCreateDOMComponent_ element
 
 foreign import unsafeCreateDOMComponent_ ::
   forall props.
-  (ReactComponent props -> props -> JSX) ->
-  String ->
-  Effect (ReactComponent props)
+  EffectFn2
+  (ReactComponent props -> props -> JSX)
+  String
+  (ReactComponent props)

@@ -1,7 +1,7 @@
-import React from "react";
+import * as React from "react";
 
 export function mkRef(toMaybe) {
-  var Ref = function(_props) {
+  const Ref = function(_props) {
     this.state = { node: null };
     this.ref = React.createRef();
     return this;
@@ -12,9 +12,9 @@ export function mkRef(toMaybe) {
   Ref.displayName = "Ref";
 
   Ref.prototype.syncRef = function() {
-    var selector = this.props.selector;
-    var current = this.ref.current;
-    var next =
+    const selector = this.props.selector;
+    const current = this.ref.current;
+    const next =
       selector === null ? current : current && current.querySelector(selector);
     if (this.state.node !== next) {
       this.setState({ node: next });

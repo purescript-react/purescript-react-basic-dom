@@ -1,5 +1,5 @@
-import React from "react";
-export var _passiveSupported = null;
+import * as React from "react";
+export let _passiveSupported = null;
 
 function checkPassiveSupported() {
   if (_passiveSupported == null) {
@@ -13,7 +13,7 @@ function checkPassiveSupported() {
           }
         })
       );
-    } catch (err) {
+    } catch (_err) {
       _passiveSupported = false;
     }
   }
@@ -42,7 +42,7 @@ function down(target, eventType, handler, options) {
   );
 }
 
-var GlobalEvent = function() {
+const GlobalEvent = function() {
   return this;
 };
 
@@ -84,9 +84,9 @@ GlobalEvent.prototype.render = function() {
   return this.props.child;
 };
 
-export {GlobalEvent as globalEvent_};
+export { GlobalEvent as globalEvent_ };
 
-export var unsafeWindowEventTarget = (function() {
+export const unsafeWindowEventTarget = (function() {
   if (typeof window === "undefined") {
     return undefined;
   } else {

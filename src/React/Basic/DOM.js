@@ -1,25 +1,10 @@
-"use strict";
-
 import ReactDOM from "react-dom";
 
-export function renderThen(jsx) {
-  return (node) => (callback) => () =>
-    ReactDOM.render(jsx, node, callback);
-}
-
-export function hydrateThen(jsx) {
-  return (node) => (callback) => () =>
-    ReactDOM.hydrate(jsx, node, callback);
-}
-
-export function unmount(node) {
-  return () => ReactDOM.unmountComponentAtNode(node);
-}
-
-export function createPortal(jsx) {
-  return (node) => ReactDOM.createPortal(jsx, node);
-}
-
-export function flushSync(callback) {
-  return () => ReactDOM.flushSync(callback);
-}
+// eslint-disable-next-line react/no-deprecated
+export const renderThenFn = ReactDOM.render;
+// eslint-disable-next-line react/no-deprecated
+export const hydrateThenFn = ReactDOM.hydrate;
+// eslint-disable-next-line react/no-deprecated
+export const unmountComponentAtNode = ReactDOM.unmountComponentAtNode;
+export const createPortalFn = ReactDOM.createPortal;
+export const flushSyncFn = ReactDOM.flushSync;
