@@ -4,7 +4,7 @@ package:
     license: Apache-2.0
     version: 7.0.0
     location:
-      githubOwner: lumihq
+      githubOwner: purescript-react
       githubRepo: purescript-react-basic-dom
   dependencies:
     - arrays: ">=7.3.0 <8.0.0"

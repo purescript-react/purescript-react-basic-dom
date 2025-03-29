@@ -64,7 +64,7 @@
             "foldable-traversable",
             "foreign",
             "foreign-object",
-            "function s",
+            "functions",
             "functors",
             "gen",
             "identity",
@@ -139,7 +139,7 @@
             "foreign-object",
             "fork",
             "free",
-            "function s",
+            "functions",
             "functors",
             "gen",
             "identity",
@@ -341,7 +341,7 @@
         "freeap": "7.0.0",
         "freer-free": "0.0.1",
         "freet": "7.0.0",
-        "function s": "6.0.0",
+        "functions": "6.0.0",
         "functor1": "3.0.0",
         "functors": "5.0.0",
         "fuzzy": "0.4.0",
@@ -733,7 +733,7 @@
         "either",
         "exceptions",
         "foldable-traversable",
-        "function s",
+        "functions",
         "maybe",
         "newtype",
         "parallel",
@@ -781,7 +781,7 @@
         "control",
         "either",
         "foreign-object",
-        "function s",
+        "functions",
         "gen",
         "maybe",
         "nonempty",
@@ -804,7 +804,7 @@
         "bifunctors",
         "control",
         "foldable-traversable",
-        "function s",
+        "functions",
         "maybe",
         "nonempty",
         "partial",
@@ -826,7 +826,7 @@
         "effect",
         "either",
         "exceptions",
-        "function s",
+        "functions",
         "maybe"
       ]
     },
@@ -906,7 +906,7 @@
         "either",
         "enums",
         "foldable-traversable",
-        "function s",
+        "functions",
         "gen",
         "integers",
         "lists",
@@ -1018,7 +1018,7 @@
       "integrity": "sha256-1ORiqoS3HW+qfwSZAppHPWy4/6AQysxZ2t29jcdUMNA=",
       "dependencies": [
         "either",
-        "function s",
+        "functions",
         "identity",
         "integers",
         "lists",
@@ -1035,7 +1035,7 @@
       "dependencies": [
         "arrays",
         "foldable-traversable",
-        "function s",
+        "functions",
         "gen",
         "lists",
         "maybe",
@@ -1076,7 +1076,7 @@
         "unsafe-coerce"
       ]
     },
-    "function s": {
+    "functions": {
       "type": "registry",
       "version": "6.0.0",
       "integrity": "sha256-adMyJNEnhGde2unHHAP79gPtlNjNqzgLB8arEOn9hLI=",
@@ -1253,7 +1253,7 @@
       "dependencies": [
         "effect",
         "either",
-        "function s",
+        "functions",
         "maybe",
         "nullable",
         "prelude",
@@ -1270,7 +1270,7 @@
         "either",
         "enums",
         "exceptions",
-        "function s",
+        "functions",
         "integers",
         "js-date",
         "maybe",
@@ -1357,7 +1357,7 @@
       "integrity": "sha256-yiGBVl3AD+Guy4kNWWeN+zl1gCiJK+oeIFtZtPCw4+o=",
       "dependencies": [
         "effect",
-        "function s",
+        "functions",
         "maybe"
       ]
     },
@@ -1366,7 +1366,7 @@
       "version": "9.0.1",
       "integrity": "sha256-/9M6aeMDBdB4cwYDeJvLFprAHZ49EbtKQLIJsneXLIk=",
       "dependencies": [
-        "function s",
+        "functions",
         "maybe"
       ]
     },
@@ -1533,7 +1533,7 @@
       "version": "4.0.0",
       "integrity": "sha256-Za5U85bTRJEfGK5Sk4hM41oXy84YQI0I8TL3WUn1Qzg=",
       "dependencies": [
-        "function s",
+        "functions",
         "prelude",
         "unsafe-coerce"
       ]
