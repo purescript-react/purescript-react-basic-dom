@@ -1,5 +1,3 @@
-"use strict";
-
-export const propagateThis = (f) => (t) => () => {
+export function propagateThis(f, t) {
   return f.call(t);
 }

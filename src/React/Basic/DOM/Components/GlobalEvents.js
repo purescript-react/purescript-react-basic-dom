@@ -1,5 +1,5 @@
 import * as React from "react";
-export var _passiveSupported = null;
+export let _passiveSupported = null;
 
 function checkPassiveSupported() {
   if (_passiveSupported == null) {
@@ -42,7 +42,7 @@ function down(target, eventType, handler, options) {
   );
 }
 
-var GlobalEvent = function() {
+const GlobalEvent = function() {
   return this;
 };
 
@@ -86,7 +86,7 @@ GlobalEvent.prototype.render = function() {
 
 export { GlobalEvent as globalEvent_ };
 
-export var unsafeWindowEventTarget = (function() {
+export const unsafeWindowEventTarget = (function() {
   if (typeof window === "undefined") {
     return undefined;
   } else {
