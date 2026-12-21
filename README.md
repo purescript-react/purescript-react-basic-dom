@@ -1,6 +1,7 @@
 # purescript-react-basic-dom
 
-[![CI](https://github.com/arazorda/purescript-react-basic-dom/actions/workflows/ci.yml/badge.svg)](https://github.com/arazorda/purescript-react-basic-dom/actions/workflows/ci.yml)
+[![CI](https://github.com/purescript-react/purescript-react-basic-dom/actions/workflows/ci.yml/badge.svg)](https://github.com/purescript-react/purescript-react-basic-dom/actions/workflows/ci.yml)
+[![React Basic DOM on Pursuit](https://pursuit.purescript.org/packages/purescript-react-basic-dom/badge)](https://pursuit.purescript.org/packages/purescript-react-basic-dom)
 
 DOM modules for [purescript-react-basic](https://github.com/purescript-react/purescript-react-basic), updated for **React 19.3** and **Spago 1.x**.
 

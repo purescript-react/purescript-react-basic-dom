@@ -6,12 +6,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arazorda/purescript-react-basic-dom.git"
+    "url": "git+https://github.com/purescript-react/purescript-react-basic-dom.git"
   },
   "bugs": {
-    "url": "https://github.com/arazorda/purescript-react-basic-dom/issues"
+    "url": "https://github.com/purescript-react/purescript-react-basic-dom/issues"
   },
-  "homepage": "https://github.com/arazorda/purescript-react-basic-dom#readme",
+  "homepage": "https://github.com/purescript-react/purescript-react-basic-dom#readme",
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

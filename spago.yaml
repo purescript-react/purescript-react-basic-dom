@@ -4,7 +4,7 @@ package:
     version: 8.0.0
     license: Apache-2.0
     location:
-      githubOwner: arazorda
+      githubOwner: purescript-react
       githubRepo: purescript-react-basic-dom
   dependencies:
     - aff: ">=7.0.0 <8.0.0"
