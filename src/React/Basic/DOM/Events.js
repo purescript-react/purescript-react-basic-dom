@@ -1,5 +1,8 @@
-"use strict";
+export function propagateThis(f) {
+  return (t) => () => f.call(t);
+}
 
-export const propagateThis = (f) => (t) => () => {
-  return f.call(t);
+export function toValidNumber(nothing) {
+  return (just) => (val) =>
+    typeof val === "number" && !Number.isNaN(val) ? just(val) : nothing;
 }

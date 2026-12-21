@@ -21,6 +21,7 @@ module React.Basic.DOM.Events
   , relatedTarget
   , targetChecked
   , targetValue
+  , targetValueAsNumber
   , targetFiles
   , timeStamp
   , type_
@@ -39,14 +40,35 @@ module React.Basic.DOM.Events
   , screenY
   , clientX
   , clientY
+  , pageX
+  , pageY
+  , movementX
+  , movementY
   , button
   , buttons
+  , pointerId
+  , pointerType
+  , pressure
+  , tangentialPressure
+  , tiltX
+  , tiltY
+  , twist
+  , width
+  , height
+  , isPrimary
+  , deltaX
+  , deltaY
+  , deltaZ
+  , deltaMode
+  , inputType
+  , oldState
+  , newState
   , dataTransfer
   , clipboardData
   ) where
 
 import Prelude
-import Data.Maybe (Maybe)
+import Data.Maybe (Maybe(..))
 import Data.Nullable (toMaybe)
 import Effect (Effect)
 import Effect.Unsafe (unsafePerformEffect)
@@ -133,6 +155,9 @@ targetChecked = unsafeEventFn \e -> toMaybe (unsafeCoerce e).target.checked
 targetValue :: EventFn SyntheticEvent (Maybe String)
 targetValue = unsafeEventFn \e -> toMaybe (unsafeCoerce e).target.value
 
+targetValueAsNumber :: EventFn SyntheticEvent (Maybe Number)
+targetValueAsNumber = unsafeEventFn \e -> toValidNumber Nothing Just (unsafeCoerce e).target.valueAsNumber
+
 targetFiles :: EventFn SyntheticEvent (Maybe FileList)
 targetFiles = unsafeEventFn \e -> toMaybe (unsafeCoerce e).target.files
 
@@ -177,17 +202,83 @@ clientX = unsafeEventFn \e -> toMaybe (unsafeCoerce e).clientX
 clientY :: EventFn SyntheticEvent (Maybe Number)
 clientY = unsafeEventFn \e -> toMaybe (unsafeCoerce e).clientY
 
+pageX :: EventFn SyntheticEvent (Maybe Number)
+pageX = unsafeEventFn \e -> toMaybe (unsafeCoerce e).pageX
+
+pageY :: EventFn SyntheticEvent (Maybe Number)
+pageY = unsafeEventFn \e -> toMaybe (unsafeCoerce e).pageY
+
+movementX :: EventFn SyntheticEvent (Maybe Number)
+movementX = unsafeEventFn \e -> toMaybe (unsafeCoerce e).movementX
+
+movementY :: EventFn SyntheticEvent (Maybe Number)
+movementY = unsafeEventFn \e -> toMaybe (unsafeCoerce e).movementY
+
 button :: EventFn SyntheticEvent (Maybe Int)
 button = unsafeEventFn \e -> toMaybe (unsafeCoerce e).button
 
 buttons :: EventFn SyntheticEvent (Maybe Int)
 buttons = unsafeEventFn \e -> toMaybe (unsafeCoerce e).buttons
 
+-- | Pointer event fields
+pointerId :: EventFn SyntheticEvent (Maybe Int)
+pointerId = unsafeEventFn \e -> toMaybe (unsafeCoerce e).pointerId
+
+pointerType :: EventFn SyntheticEvent (Maybe String)
+pointerType = unsafeEventFn \e -> toMaybe (unsafeCoerce e).pointerType
+
+pressure :: EventFn SyntheticEvent (Maybe Number)
+pressure = unsafeEventFn \e -> toMaybe (unsafeCoerce e).pressure
+
+tangentialPressure :: EventFn SyntheticEvent (Maybe Number)
+tangentialPressure = unsafeEventFn \e -> toMaybe (unsafeCoerce e).tangentialPressure
+
+tiltX :: EventFn SyntheticEvent (Maybe Number)
+tiltX = unsafeEventFn \e -> toMaybe (unsafeCoerce e).tiltX
+
+tiltY :: EventFn SyntheticEvent (Maybe Number)
+tiltY = unsafeEventFn \e -> toMaybe (unsafeCoerce e).tiltY
+
+twist :: EventFn SyntheticEvent (Maybe Number)
+twist = unsafeEventFn \e -> toMaybe (unsafeCoerce e).twist
+
+width :: EventFn SyntheticEvent (Maybe Number)
+width = unsafeEventFn \e -> toMaybe (unsafeCoerce e).width
+
+height :: EventFn SyntheticEvent (Maybe Number)
+height = unsafeEventFn \e -> toMaybe (unsafeCoerce e).height
+
+isPrimary :: EventFn SyntheticEvent (Maybe Boolean)
+isPrimary = unsafeEventFn \e -> toMaybe (unsafeCoerce e).isPrimary
+
+-- | Wheel event fields
+deltaX :: EventFn SyntheticEvent (Maybe Number)
+deltaX = unsafeEventFn \e -> toMaybe (unsafeCoerce e).deltaX
+
+deltaY :: EventFn SyntheticEvent (Maybe Number)
+deltaY = unsafeEventFn \e -> toMaybe (unsafeCoerce e).deltaY
+
+deltaZ :: EventFn SyntheticEvent (Maybe Number)
+deltaZ = unsafeEventFn \e -> toMaybe (unsafeCoerce e).deltaZ
+
+deltaMode :: EventFn SyntheticEvent (Maybe Int)
+deltaMode = unsafeEventFn \e -> toMaybe (unsafeCoerce e).deltaMode
+
+-- | Input & Toggle event fields
+inputType :: EventFn SyntheticEvent (Maybe String)
+inputType = unsafeEventFn \e -> toMaybe (unsafeCoerce e).inputType
+
+oldState :: EventFn SyntheticEvent (Maybe String)
+oldState = unsafeEventFn \e -> toMaybe (unsafeCoerce e).oldState
+
+newState :: EventFn SyntheticEvent (Maybe String)
+newState = unsafeEventFn \e -> toMaybe (unsafeCoerce e).newState
+
 -- | Drag event fields
 dataTransfer :: EventFn SyntheticEvent (Maybe DataTransfer)
 dataTransfer = unsafeEventFn \e -> toMaybe (unsafeCoerce e).dataTransfer
 
--- \ Shared keyboard + mouse fields
+-- | Shared keyboard + mouse fields
 ctrlKey :: EventFn SyntheticEvent (Maybe Boolean)
 ctrlKey = unsafeEventFn \e -> toMaybe (unsafeCoerce e).ctrlKey
 
@@ -200,12 +291,13 @@ altKey = unsafeEventFn \e -> toMaybe (unsafeCoerce e).altKey
 metaKey :: EventFn SyntheticEvent (Maybe Boolean)
 metaKey = unsafeEventFn \e -> toMaybe (unsafeCoerce e).metaKey
 
--- \ Clipboard Events
+-- | Clipboard events
 clipboardData :: EventFn SyntheticEvent (Maybe DataTransfer)
 clipboardData = unsafeEventFn \e -> toMaybe (unsafeCoerce e).clipboardData
 
--- \ Composition Events
+-- | Composition events
 compositionData :: EventFn SyntheticEvent (Maybe String)
 compositionData = unsafeEventFn \e -> toMaybe (unsafeCoerce e).data
 
 foreign import propagateThis :: forall f t a. f -> t -> Effect a
+foreign import toValidNumber :: forall a. Maybe Number -> (Number -> Maybe Number) -> a -> Maybe Number
