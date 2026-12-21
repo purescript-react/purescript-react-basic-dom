@@ -1,15 +1,27 @@
-const fs = require("fs");
-const { htmlProps, svgProps, voids, types, typesByElement, reserved } = require("./consts");
-const changeCase = require('change-case')
-const htmlGenFile = "../src/React/Basic/DOM/Generated.purs";
-const htmlSimplifiedGenFile = "../src/React/Basic/DOM/Simplified/Generated.purs";
-const svgGenFile = "../src/React/Basic/DOM/SVG.purs";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  htmlProps,
+  svgProps,
+  voids,
+  types,
+  typesByElement,
+  reserved,
+} from "./consts.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const htmlGenFile = path.resolve(__dirname, "../src/React/Basic/DOM/Generated.purs");
+const htmlSimplifiedGenFile = path.resolve(
+  __dirname,
+  "../src/React/Basic/DOM/Simplified/Generated.purs"
+);
+const svgGenFile = path.resolve(__dirname, "../src/React/Basic/DOM/SVG.purs");
 
 const warningHeader = `-- | ------------------------------------------------------------
 -- | THIS FILE IS GENERATED -- DO NOT EDIT IT
 -- | Instead edit files under 'codegen/' dir and regenerate with:
--- |     npm install
--- |     node ./index.js
+-- |     pnpm run codegen
 -- | ------------------------------------------------------------
 `;
 
@@ -21,6 +33,7 @@ import Effect.Unsafe (unsafePerformEffect)
 import Foreign.Object (Object)
 import Prim.Row (class Union)
 import React.Basic (JSX, ReactComponent, Ref, element)
+import React.Basic.DOM.Form (FormAction)
 import React.Basic.DOM.Internal (CSS, unsafeCreateDOMComponent)
 import React.Basic.Events (EventHandler)
 import Unsafe.Coerce (unsafeCoerce)
@@ -36,6 +49,7 @@ import Effect.Unsafe (unsafePerformEffect)
 import Foreign.Object (Object)
 import Prim.Row (class Nub, class Union)
 import React.Basic (JSX, ReactComponent, Ref, element)
+import React.Basic.DOM.Form (FormAction)
 import React.Basic.DOM.Internal (CSS, unsafeCreateDOMComponent)
 import React.Basic.DOM.Simplified.ToJSX (class ToJSX, toJSX)
 import React.Basic.Events (EventHandler)
@@ -44,18 +58,6 @@ import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Node)
 
 `;
-
-const propType = (e, p) => {
-  const elPropTypes = typesByElement[p];
-  if (elPropTypes) {
-    if (types[p]) {
-      throw new TypeError(`${p} appears in both types and typesByElement`);
-    }
-    return elPropTypes[e] || elPropTypes["*"] || "String";
-  } else {
-    return types[p] || "String";
-  }
-}
 
 const svgHeader = `${warningHeader}
 module React.Basic.DOM.SVG where
@@ -71,104 +73,228 @@ import Web.DOM (Node)
 
 `;
 
-const ignoredSvgPropKeys = [
-  '*', 'elements',
-  // These are all deprecated according to MDN, and I'm not sure what the
-  // React representation should be for the hyphenated ones if they are
-  // supported all, so let's exclude them
-  "font", "glyph", "hkern", "missing-glyph", "vkern",
-  "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri",
-  "altGlyph", "altGlyphDef", "altGlyphItem", "glyphRef",
-  "tref", "color-profile", "cursor",
-]
+const isEventProp = (p) => /^on[A-Z]/.test(p);
 
-const camelCaseSvgProps = {}
-Object.keys(svgProps).forEach(elName => {
-  if (!ignoredSvgPropKeys.includes(elName)) {
-    const elAttrs = svgProps[elName].map(changeCase.camelCase);
-    // style is already included in SharedSVGProps
-    delete elAttrs['style'];
-    camelCaseSvgProps[elName] = elAttrs;
+const propType = (e, p) => {
+  const elPropTypes = typesByElement[p];
+  if (elPropTypes) {
+    if (types[p]) {
+      throw new TypeError(`${p} appears in both types and typesByElement`);
+    }
+    return elPropTypes[e] || elPropTypes["*"] || "String";
+  }
+  if (types[p]) {
+    return types[p];
+  }
+  if (isEventProp(p)) {
+    return "EventHandler";
+  }
+  return "String";
+};
+
+// Convert kebab-case and colon-separated SVG attributes (e.g. stroke-width, xlink:href) to React camelCase.
+const toCamelCase = (str) =>
+  str
+    .replace(/[-:]+([a-zA-Z0-9])/g, (_, ch) => ch.toUpperCase())
+    .replace(/^[A-Z]/, (ch) => ch.toLowerCase());
+
+// Events that do not bubble or do not have React *Capture equivalents
+const nonCaptureEvents = new Set([
+  "onMouseEnter",
+  "onMouseLeave",
+  "onPointerEnter",
+  "onPointerLeave",
+]);
+
+const withCaptureEvents = (propList) => {
+  const out = [];
+  for (const p of propList) {
+    out.push(p);
+    if (
+      isEventProp(p) &&
+      !p.endsWith("Capture") &&
+      !nonCaptureEvents.has(p)
+    ) {
+      out.push(`${p}Capture`);
+    }
+  }
+  return out;
+};
+
+const ignoredSvgPropKeys = new Set([
+  "*",
+  "elements",
+  // Deprecated according to MDN / hyphenated SVG elements
+  "font",
+  "glyph",
+  "hkern",
+  "missing-glyph",
+  "vkern",
+  "font-face",
+  "font-face-format",
+  "font-face-name",
+  "font-face-src",
+  "font-face-uri",
+  "altGlyph",
+  "altGlyphDef",
+  "altGlyphItem",
+  "glyphRef",
+  "tref",
+  "color-profile",
+  "cursor",
+]);
+
+// SharedSVGProps already defines these, so don't duplicate them in individual SVG element rows
+const sharedSvgPropsSet = new Set([
+  "id",
+  "className",
+  "style",
+  "tabIndex",
+  "lang",
+  "xlinkActuate",
+  "xlinkArcrole",
+  "xlinkHref",
+  "xlinkRole",
+  "xlinkShow",
+  "xlinkTitle",
+  "xlinkType",
+  "xmlBase",
+  "xmlLang",
+  "xmlSpace",
+  "xmlns",
+  "xmlnsXlink",
+  "onBlur",
+  "onClick",
+  "onFocus",
+  "onMouseDown",
+  "onMouseEnter",
+  "onMouseLeave",
+  "onMouseMove",
+  "onMouseOut",
+  "onMouseOver",
+  "onMouseUp",
+]);
+
+const camelCaseSvgProps = {};
+Object.keys(svgProps).forEach((elName) => {
+  if (!ignoredSvgPropKeys.has(elName)) {
+    const elAttrs = svgProps[elName]
+      .map(toCamelCase)
+      .filter((attr) => !sharedSvgPropsSet.has(attr) && !attr.includes("-"));
+    camelCaseSvgProps[elName] = Array.from(new Set(elAttrs));
   }
 });
 
-// The attribute list for <svg> in react-html-attributes
-// is wrong (it contains the union of the attributes of all
-// svg elements)
-delete htmlProps.elements.html[htmlProps.elements.html.indexOf("svg")];
-delete htmlProps["svg"];
+// The attribute list for <svg> in react-html-attributes is wrong (handled by SVG.purs)
+const htmlElements = htmlProps.elements.html.filter((el) => el !== "svg");
 
 const printRecord = (e, elProps) =>
   elProps.length
     ? `
-  ( ${elProps.map(p => `${p} :: ${propType(e, p)}`).join("\n  , ")}
+  ( ${elProps.map((p) => `${p} :: ${propType(e, p)}`).join("\n  , ")}
   )`
     : "()";
 
 const reactProps = ["ref", "key", "_data", "_aria"];
 
-const generatePropTypes = (elements, props, sharedPropType) =>
-  elements.map(e => {
-    const noChildren = voids.includes(e);
-    const symbol = reserved.includes(e) ? `${e}'` : e;
+const collectElementProps = (e, props, noChildren, includeCapture) => {
+  const base = noChildren ? reactProps : reactProps.concat("children");
+  const combined = base.concat(props[e] || [], props["*"] || []);
+  const expanded = includeCapture ? withCaptureEvents(combined) : combined;
+  return Array.from(new Set(expanded)).sort();
+};
 
-    const propType = sharedPropType ? `(${sharedPropType} Props_${e})` : `Props_${e}`
+const generatePropTypes = (elements, props, sharedPropType, includeCapture) =>
+  elements
+    .map((e) => {
+      const noChildren = voids.includes(e);
+      const symbol = reserved.includes(e) ? `${e}'` : e;
+      const rowType = sharedPropType
+        ? `(${sharedPropType} Props_${e})`
+        : `Props_${e}`;
 
-    return `
-    type Props_${e} =${printRecord(e,
-      ( noChildren
-        ? reactProps
-        : reactProps.concat("children")
-      )
-        .concat(props[e] || [], props["*"] || [])
-        .sort()
-    )}
+      return `
+    type Props_${e} =${printRecord(
+        e,
+        collectElementProps(e, props, noChildren, includeCapture)
+      )}
 
     ${symbol}
       :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
+       . Union attrs attrs_ ${rowType}
       => Record attrs
       -> JSX
     ${symbol} = element ${symbol}'${
-      noChildren
-        ? ""
-        : `
+        noChildren
+          ? ""
+          : `
 
     ${e}_ :: Array JSX -> JSX
     ${e}_ children = ${symbol} { children }`
-    }
+      }
 
     ${symbol}'
       :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
+       . Union attrs attrs_ ${rowType}
       => ReactComponent (Record attrs)
     ${symbol}' = unsafeCoerce _${e}'
 
     _${e}'
-      :: ReactComponent (Record ${propType})
+      :: ReactComponent (Record ${rowType})
     _${e}' = unsafePerformEffect (unsafeCreateDOMComponent "${e}")
 `;
-  }).map(x => x.replace(/^\n\ {4}/, "").replace(/\n\ {4}/g, "\n"))
-  .join("\n");
+    })
+    .map((x) => x.replace(/^\n {4}/, "").replace(/\n {4}/g, "\n"))
+    .join("\n");
 
-  const generateSimplifiedPropTypes = (elements, props, sharedPropType) =>
-  elements.map(e => {
-    const noChildren = voids.includes(e);
-    const symbol = reserved.includes(e) ? `${e}'` : e;
+const generateSimplifiedPropTypes = (elements, props, sharedPropType) =>
+  elements
+    .map((e) => {
+      const noChildren = voids.includes(e);
+      const symbol = reserved.includes(e) ? `${e}'` : e;
+      const rowType = sharedPropType
+        ? `(${sharedPropType} Props_${e})`
+        : `Props_${e}`;
 
-    const propType = sharedPropType ? `(${sharedPropType} Props_${e})` : `Props_${e}`
+      if (noChildren) {
+        return `
+    type Props_${e} =${printRecord(
+          e,
+          collectElementProps(e, props, true, true)
+        )}
 
-    return noChildren ? `` : `
-    type Props_${e} =${printRecord(e,
-      ( reactProps.concat("children")
-      )
-        .concat(props[e] || [], props["*"] || [])
-        .sort()
-    )}
+    ${symbol}
+      :: forall attrs attrs_
+       . Union attrs attrs_ ${rowType}
+      => Record attrs
+      -> JSX
+    ${symbol} = element _internal${symbol}
+
+    ${symbol}' :: JSX
+    ${symbol}' = ${symbol} {}
+
+    _internal${symbol}
+      :: forall attrs attrs_
+       . Union attrs attrs_ ${rowType}
+      => ReactComponent (Record attrs)
+    _internal${symbol} = unsafeCoerce _internal${symbol}'
+
+    _internal${symbol}'
+      :: ReactComponent (Record ${rowType})
+    _internal${symbol}' = unsafePerformEffect (unsafeCreateDOMComponent "${e}")
+
+`;
+      }
+
+      return `
+    type Props_${e} =${printRecord(
+        e,
+        collectElementProps(e, props, false, true)
+      )}
 
     ${symbol}
       :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
-       . Union attrs attrs_ ${propType}
+       . Union attrs attrs_ ${rowType}
       => ToJSX jsx
       => Union (children :: Array JSX) attrsNoChildren attrsWithDuplicate
       => Nub (children :: Array JSX | attrsNoChildren) attrs
@@ -185,27 +311,40 @@ const generatePropTypes = (elements, props, sharedPropType) =>
 
     _internal${symbol}
       :: forall attrs attrs_
-       . Union attrs attrs_ ${propType}
+       . Union attrs attrs_ ${rowType}
       => ReactComponent (Record attrs)
     _internal${symbol} = unsafeCoerce _internal${symbol}'
 
     _internal${symbol}'
-      :: ReactComponent (Record ${propType})
-    _internal${symbol}' = unsafePerformEffect (unsafeCreateDOMComponent "${symbol}")
+      :: ReactComponent (Record ${rowType})
+    _internal${symbol}' = unsafePerformEffect (unsafeCreateDOMComponent "${e}")
 
 `;
-  }).map(x => x.replace(/^\n\ {4}/, "").replace(/\n\ {4}/g, "\n"))
-  .join("\n");
+    })
+    .map((x) => x.replace(/^\n {4}/, "").replace(/\n {4}/g, "\n"))
+    .join("\n");
 
-const htmlTagTypes = generatePropTypes(htmlProps.elements.html, htmlProps, null);
-const htmlSimplifiedTagTypes = generateSimplifiedPropTypes(htmlProps.elements.html, htmlProps, null);
-const svgTagTypes = generatePropTypes(Object.keys(camelCaseSvgProps), camelCaseSvgProps, 'SharedSVGProps');
+const htmlTagTypes = generatePropTypes(htmlElements, htmlProps, null, true);
+const htmlSimplifiedTagTypes = generateSimplifiedPropTypes(
+  htmlElements,
+  htmlProps,
+  null
+);
+const svgTagTypes = generatePropTypes(
+  Object.keys(camelCaseSvgProps),
+  camelCaseSvgProps,
+  "SharedSVGProps",
+  false
+);
 
 console.log(`Writing "${htmlGenFile}" ...`);
 fs.writeFileSync(htmlGenFile, htmlHeader + htmlTagTypes);
 
 console.log(`Writing "${htmlSimplifiedGenFile}" ...`);
-fs.writeFileSync(htmlSimplifiedGenFile, simplifiedHtmlHeader + htmlSimplifiedTagTypes);
+fs.writeFileSync(
+  htmlSimplifiedGenFile,
+  simplifiedHtmlHeader + htmlSimplifiedTagTypes
+);
 
 console.log(`Writing "${svgGenFile}" ...`);
 fs.writeFileSync(svgGenFile, svgHeader + svgTagTypes);

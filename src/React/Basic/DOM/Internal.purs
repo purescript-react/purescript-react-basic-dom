@@ -1,10 +1,12 @@
 module React.Basic.DOM.Internal where
 
 import Prelude
+import Data.Nullable (Nullable)
 import Effect (Effect)
-import React.Basic (JSX, ReactComponent, element)
+import React.Basic (JSX, ReactComponent, Ref, element)
 import React.Basic.Events (EventHandler)
 import Unsafe.Coerce (unsafeCoerce)
+import Web.DOM (Node)
 
 -- | An abstract type representing records of CSS attributes.
 foreign import data CSS :: Type
@@ -31,9 +33,23 @@ css = unsafeCoerce
 -- | For example:
 -- |
 -- | ```
--- | style: mergeCSS [ (css { padding: "5px" }), props.style ]
+-- | style: mergeStyles [ (css { padding: "5px" }), props.style ]
 -- | ```
 foreign import mergeStyles :: Array CSS -> CSS
+
+-- | Create a callback ref from an `Effect` callback.
+-- | Compatible with React 19 `ref` props on DOM elements.
+callbackRef :: (Nullable Node -> Effect Unit) -> Ref (Nullable Node)
+callbackRef = callbackRef_
+
+foreign import callbackRef_ :: (Nullable Node -> Effect Unit) -> Ref (Nullable Node)
+
+-- | Create a React 19 callback ref that returns a cleanup `Effect` run when
+-- | the element unmounts or the ref changes.
+callbackRefWithCleanup :: (Nullable Node -> Effect (Effect Unit)) -> Ref (Nullable Node)
+callbackRefWithCleanup = callbackRefWithCleanup_
+
+foreign import callbackRefWithCleanup_ :: (Nullable Node -> Effect (Effect Unit)) -> Ref (Nullable Node)
 
 -- Standard props shared by all SVG elements.
 -- The string props are from MDN, and the

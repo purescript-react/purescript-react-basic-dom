@@ -1,8 +1,7 @@
 -- | ------------------------------------------------------------
 -- | THIS FILE IS GENERATED -- DO NOT EDIT IT
 -- | Instead edit files under 'codegen/' dir and regenerate with:
--- |     npm install
--- |     node ./index.js
+-- |     pnpm run codegen
 -- | ------------------------------------------------------------
 
 module React.Basic.DOM.Simplified.Generated where
@@ -12,6 +11,7 @@ import Effect.Unsafe (unsafePerformEffect)
 import Foreign.Object (Object)
 import Prim.Row (class Nub, class Union)
 import React.Basic (JSX, ReactComponent, Ref, element)
+import React.Basic.DOM.Form (FormAction)
 import React.Basic.DOM.Internal (CSS, unsafeCreateDOMComponent)
 import React.Basic.DOM.Simplified.ToJSX (class ToJSX, toJSX)
 import React.Basic.Events (EventHandler)
@@ -48,7 +48,9 @@ type Props_a =
   , download :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -61,6 +63,7 @@ type Props_a =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -81,56 +84,119 @@ type Props_a =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -151,15 +217,19 @@ type Props_a =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , target :: String
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 a
@@ -217,7 +287,9 @@ type Props_abbr =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -229,6 +301,7 @@ type Props_abbr =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -248,56 +321,119 @@ type Props_abbr =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -316,14 +452,17 @@ type Props_abbr =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
-  , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 abbr
@@ -381,7 +520,9 @@ type Props_address =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -393,6 +534,7 @@ type Props_address =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -412,56 +554,119 @@ type Props_address =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -480,13 +685,17 @@ type Props_address =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 address
@@ -517,6 +726,238 @@ _internaladdress'
 _internaladdress' = unsafePerformEffect (unsafeCreateDOMComponent "address")
 
 
+type Props_area =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , alt :: String
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , coords :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , download :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , href :: String
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , rel :: String
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , shape :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , target :: String
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+area
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_area
+  => Record attrs
+  -> JSX
+area = element _internalarea
+
+area' :: JSX
+area' = area {}
+
+_internalarea
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_area
+  => ReactComponent (Record attrs)
+_internalarea = unsafeCoerce _internalarea'
+
+_internalarea'
+  :: ReactComponent (Record Props_area)
+_internalarea' = unsafePerformEffect (unsafeCreateDOMComponent "area")
+
 
 type Props_article =
   ( _aria :: Object String
@@ -545,7 +986,9 @@ type Props_article =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -557,6 +1000,7 @@ type Props_article =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -576,56 +1020,119 @@ type Props_article =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -644,13 +1151,17 @@ type Props_article =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 article
@@ -708,7 +1219,9 @@ type Props_aside =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -720,6 +1233,7 @@ type Props_aside =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -739,56 +1253,119 @@ type Props_aside =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -807,13 +1384,17 @@ type Props_aside =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 aside
@@ -870,9 +1451,12 @@ type Props_audio =
   , datatype :: String
   , dateTime :: String
   , dir :: String
+  , disableRemotePlayback :: Boolean
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -884,6 +1468,7 @@ type Props_audio =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -905,80 +1490,165 @@ type Props_audio =
   , muted :: Boolean
   , noValidate :: Boolean
   , onAbort :: EventHandler
+  , onAbortCapture :: EventHandler
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onCanPlay :: EventHandler
+  , onCanPlayCapture :: EventHandler
   , onCanPlayThrough :: EventHandler
+  , onCanPlayThroughCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onDurationChange :: EventHandler
+  , onDurationChangeCapture :: EventHandler
   , onEmptied :: EventHandler
+  , onEmptiedCapture :: EventHandler
   , onEncrypted :: EventHandler
+  , onEncryptedCapture :: EventHandler
   , onEnded :: EventHandler
+  , onEndedCapture :: EventHandler
   , onError :: EventHandler
+  , onErrorCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLoadStart :: EventHandler
+  , onLoadStartCapture :: EventHandler
   , onLoadedData :: EventHandler
+  , onLoadedDataCapture :: EventHandler
   , onLoadedMetadata :: EventHandler
+  , onLoadedMetadataCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPause :: EventHandler
+  , onPauseCapture :: EventHandler
   , onPlay :: EventHandler
+  , onPlayCapture :: EventHandler
   , onPlaying :: EventHandler
+  , onPlayingCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
   , onProgress :: EventHandler
+  , onProgressCapture :: EventHandler
   , onRateChange :: EventHandler
+  , onRateChangeCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
   , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSeeked :: EventHandler
+  , onSeekedCapture :: EventHandler
   , onSeeking :: EventHandler
+  , onSeekingCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onStalled :: EventHandler
+  , onStalledCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
   , onSuspend :: EventHandler
+  , onSuspendCapture :: EventHandler
   , onTimeUpdate :: EventHandler
+  , onTimeUpdateCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onVolumeChange :: EventHandler
+  , onVolumeChangeCapture :: EventHandler
   , onWaiting :: EventHandler
+  , onWaitingCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , preload :: String
   , property :: String
@@ -999,13 +1669,17 @@ type Props_audio =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 audio
@@ -1063,7 +1737,9 @@ type Props_b =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1075,6 +1751,7 @@ type Props_b =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1094,56 +1771,119 @@ type Props_b =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1162,13 +1902,17 @@ type Props_b =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 b
@@ -1199,6 +1943,232 @@ _internalb'
 _internalb' = unsafePerformEffect (unsafeCreateDOMComponent "b")
 
 
+type Props_base =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , href :: String
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , target :: String
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+base
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_base
+  => Record attrs
+  -> JSX
+base = element _internalbase
+
+base' :: JSX
+base' = base {}
+
+_internalbase
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_base
+  => ReactComponent (Record attrs)
+_internalbase = unsafeCoerce _internalbase'
+
+_internalbase'
+  :: ReactComponent (Record Props_base)
+_internalbase' = unsafePerformEffect (unsafeCreateDOMComponent "base")
+
 
 type Props_bdi =
   ( _aria :: Object String
@@ -1227,7 +2197,9 @@ type Props_bdi =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1239,6 +2211,7 @@ type Props_bdi =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1258,56 +2231,119 @@ type Props_bdi =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1326,13 +2362,17 @@ type Props_bdi =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 bdi
@@ -1388,10 +2428,11 @@ type Props_bdo =
   , datatype :: String
   , dateTime :: String
   , dir :: String
-  , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1403,6 +2444,7 @@ type Props_bdo =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1422,56 +2464,119 @@ type Props_bdo =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1490,13 +2595,17 @@ type Props_bdo =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 bdo
@@ -1555,7 +2664,9 @@ type Props_blockquote =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1567,6 +2678,7 @@ type Props_blockquote =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1586,56 +2698,119 @@ type Props_blockquote =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1654,13 +2829,17 @@ type Props_blockquote =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 blockquote
@@ -1718,7 +2897,9 @@ type Props_body =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1730,6 +2911,7 @@ type Props_body =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1749,56 +2931,119 @@ type Props_body =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1817,13 +3062,17 @@ type Props_body =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 body
@@ -1854,6 +3103,230 @@ _internalbody'
 _internalbody' = unsafePerformEffect (unsafeCreateDOMComponent "body")
 
 
+type Props_br =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+br
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_br
+  => Record attrs
+  -> JSX
+br = element _internalbr
+
+br' :: JSX
+br' = br {}
+
+_internalbr
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_br
+  => ReactComponent (Record attrs)
+_internalbr = unsafeCoerce _internalbr'
+
+_internalbr'
+  :: ReactComponent (Record Props_br)
+_internalbr' = unsafePerformEffect (unsafeCreateDOMComponent "br")
+
 
 type Props_button =
   ( _aria :: Object String
@@ -1883,8 +3356,10 @@ type Props_button =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1896,6 +3371,7 @@ type Props_button =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -1916,56 +3392,121 @@ type Props_button =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , popoverTarget :: String
+  , popoverTargetAction :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -1984,15 +3525,19 @@ type Props_button =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 button
@@ -2050,7 +3595,9 @@ type Props_canvas =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2063,6 +3610,7 @@ type Props_canvas =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2082,56 +3630,119 @@ type Props_canvas =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2150,14 +3761,18 @@ type Props_canvas =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 canvas
@@ -2215,7 +3830,9 @@ type Props_caption =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2227,6 +3844,7 @@ type Props_caption =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2246,56 +3864,119 @@ type Props_caption =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2314,13 +3995,17 @@ type Props_caption =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 caption
@@ -2378,7 +4063,9 @@ type Props_cite =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2390,6 +4077,7 @@ type Props_cite =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2409,56 +4097,119 @@ type Props_cite =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2477,13 +4228,17 @@ type Props_cite =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 cite
@@ -2541,7 +4296,9 @@ type Props_code =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2553,6 +4310,7 @@ type Props_code =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2572,56 +4330,119 @@ type Props_code =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2640,13 +4461,17 @@ type Props_code =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 code
@@ -2677,6 +4502,232 @@ _internalcode'
 _internalcode' = unsafePerformEffect (unsafeCreateDOMComponent "code")
 
 
+type Props_col =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , span :: Int
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , width :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+col
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_col
+  => Record attrs
+  -> JSX
+col = element _internalcol
+
+col' :: JSX
+col' = col {}
+
+_internalcol
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_col
+  => ReactComponent (Record attrs)
+_internalcol = unsafeCoerce _internalcol'
+
+_internalcol'
+  :: ReactComponent (Record Props_col)
+_internalcol' = unsafePerformEffect (unsafeCreateDOMComponent "col")
+
 
 type Props_colgroup =
   ( _aria :: Object String
@@ -2705,7 +4756,9 @@ type Props_colgroup =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2717,6 +4770,7 @@ type Props_colgroup =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2736,56 +4790,119 @@ type Props_colgroup =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2805,14 +4922,18 @@ type Props_colgroup =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 colgroup
@@ -2870,7 +4991,9 @@ type Props_data =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2882,6 +5005,7 @@ type Props_data =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -2901,56 +5025,119 @@ type Props_data =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -2969,14 +5156,18 @@ type Props_data =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 data'
@@ -3004,7 +5195,7 @@ _internaldata' = unsafeCoerce _internaldata''
 
 _internaldata''
   :: ReactComponent (Record Props_data)
-_internaldata'' = unsafePerformEffect (unsafeCreateDOMComponent "data'")
+_internaldata'' = unsafePerformEffect (unsafeCreateDOMComponent "data")
 
 
 type Props_datalist =
@@ -3034,7 +5225,9 @@ type Props_datalist =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3046,6 +5239,7 @@ type Props_datalist =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3065,56 +5259,119 @@ type Props_datalist =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3133,13 +5390,17 @@ type Props_datalist =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 datalist
@@ -3197,7 +5458,9 @@ type Props_dd =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3209,6 +5472,7 @@ type Props_dd =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3228,56 +5492,119 @@ type Props_dd =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3296,13 +5623,17 @@ type Props_dd =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 dd
@@ -3361,7 +5692,9 @@ type Props_del =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3373,6 +5706,7 @@ type Props_del =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3392,56 +5726,119 @@ type Props_del =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3460,13 +5857,17 @@ type Props_del =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 del
@@ -3524,7 +5925,9 @@ type Props_details =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3536,6 +5939,7 @@ type Props_details =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3553,59 +5957,123 @@ type Props_details =
   , maxLength :: Int
   , mediaGroup :: String
   , minLength :: Int
+  , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
   , open :: Boolean
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3624,13 +6092,17 @@ type Props_details =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 details
@@ -3688,7 +6160,9 @@ type Props_dfn =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3700,6 +6174,7 @@ type Props_dfn =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3719,56 +6194,119 @@ type Props_dfn =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3787,14 +6325,17 @@ type Props_dfn =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
-  , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 dfn
@@ -3842,6 +6383,7 @@ type Props_dialog =
   , children :: Array JSX
   , classID :: String
   , className :: String
+  , closedby :: String
   , colSpan :: Int
   , contentEditable :: Boolean
   , contextMenu :: String
@@ -3852,7 +6394,9 @@ type Props_dialog =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3864,6 +6408,7 @@ type Props_dialog =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -3883,58 +6428,124 @@ type Props_dialog =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onCancel :: EventHandler
+  , onCancelCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onClose :: EventHandler
+  , onCloseCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
   , open :: Boolean
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -3953,13 +6564,17 @@ type Props_dialog =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 dialog
@@ -4017,7 +6632,9 @@ type Props_div =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4029,6 +6646,7 @@ type Props_div =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4048,56 +6666,119 @@ type Props_div =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4116,13 +6797,17 @@ type Props_div =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 div
@@ -4180,7 +6865,9 @@ type Props_dl =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4192,6 +6879,7 @@ type Props_dl =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4211,56 +6899,119 @@ type Props_dl =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4279,13 +7030,17 @@ type Props_dl =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 dl
@@ -4343,7 +7098,9 @@ type Props_dt =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4355,6 +7112,7 @@ type Props_dt =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4374,56 +7132,119 @@ type Props_dt =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4442,13 +7263,17 @@ type Props_dt =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 dt
@@ -4506,7 +7331,9 @@ type Props_em =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4518,6 +7345,7 @@ type Props_em =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4537,56 +7365,119 @@ type Props_em =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4605,13 +7496,17 @@ type Props_em =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 em
@@ -4642,6 +7537,234 @@ _internalem'
 _internalem' = unsafePerformEffect (unsafeCreateDOMComponent "em")
 
 
+type Props_embed =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , height :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , src :: String
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , width :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+embed
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_embed
+  => Record attrs
+  -> JSX
+embed = element _internalembed
+
+embed' :: JSX
+embed' = embed {}
+
+_internalembed
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_embed
+  => ReactComponent (Record attrs)
+_internalembed = unsafeCoerce _internalembed'
+
+_internalembed'
+  :: ReactComponent (Record Props_embed)
+_internalembed' = unsafePerformEffect (unsafeCreateDOMComponent "embed")
+
 
 type Props_fieldset =
   ( _aria :: Object String
@@ -4671,8 +7794,10 @@ type Props_fieldset =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4684,6 +7809,7 @@ type Props_fieldset =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4704,56 +7830,119 @@ type Props_fieldset =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4772,13 +7961,17 @@ type Props_fieldset =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 fieldset
@@ -4836,7 +8029,9 @@ type Props_figcaption =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4848,6 +8043,7 @@ type Props_figcaption =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -4867,56 +8063,119 @@ type Props_figcaption =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -4935,13 +8194,17 @@ type Props_figcaption =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 figcaption
@@ -4999,7 +8262,9 @@ type Props_figure =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5011,6 +8276,7 @@ type Props_figure =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5030,56 +8296,119 @@ type Props_figure =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5098,13 +8427,17 @@ type Props_figure =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 figure
@@ -5162,7 +8495,9 @@ type Props_footer =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5174,6 +8509,7 @@ type Props_footer =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5193,56 +8529,119 @@ type Props_footer =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5261,13 +8660,17 @@ type Props_footer =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 footer
@@ -5305,7 +8708,7 @@ type Props_form =
   , accept :: String
   , acceptCharset :: String
   , accessKey :: String
-  , action :: String
+  , action :: FormAction
   , allowFullScreen :: Boolean
   , allowTransparency :: Boolean
   , autoComplete :: String
@@ -5328,7 +8731,9 @@ type Props_form =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5340,6 +8745,7 @@ type Props_form =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5361,60 +8767,123 @@ type Props_form =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onChange :: EventHandler
+  , onChangeCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInput :: EventHandler
+  , onInputCapture :: EventHandler
   , onInvalid :: EventHandler
-  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
-  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5433,14 +8902,18 @@ type Props_form =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , target :: String
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 form
@@ -5498,7 +8971,9 @@ type Props_h1 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5510,6 +8985,7 @@ type Props_h1 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5529,56 +9005,119 @@ type Props_h1 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5597,13 +9136,17 @@ type Props_h1 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h1
@@ -5661,7 +9204,9 @@ type Props_h2 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5673,6 +9218,7 @@ type Props_h2 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5692,56 +9238,119 @@ type Props_h2 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5760,13 +9369,17 @@ type Props_h2 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h2
@@ -5824,7 +9437,9 @@ type Props_h3 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5836,6 +9451,7 @@ type Props_h3 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -5855,56 +9471,119 @@ type Props_h3 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -5923,13 +9602,17 @@ type Props_h3 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h3
@@ -5987,7 +9670,9 @@ type Props_h4 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5999,6 +9684,7 @@ type Props_h4 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6018,56 +9704,119 @@ type Props_h4 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -6086,13 +9835,17 @@ type Props_h4 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h4
@@ -6150,7 +9903,9 @@ type Props_h5 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6162,6 +9917,7 @@ type Props_h5 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6181,56 +9937,119 @@ type Props_h5 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -6249,13 +10068,17 @@ type Props_h5 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h5
@@ -6313,7 +10136,9 @@ type Props_h6 =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6325,6 +10150,7 @@ type Props_h6 =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6344,56 +10170,119 @@ type Props_h6 =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -6412,13 +10301,17 @@ type Props_h6 =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 h6
@@ -6476,7 +10369,9 @@ type Props_head =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6488,6 +10383,7 @@ type Props_head =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6507,56 +10403,119 @@ type Props_head =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , profile :: String
   , property :: String
@@ -6576,13 +10535,17 @@ type Props_head =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 head
@@ -6640,7 +10603,9 @@ type Props_header =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6652,6 +10617,7 @@ type Props_header =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6671,56 +10637,119 @@ type Props_header =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -6739,13 +10768,17 @@ type Props_header =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 header
@@ -6803,7 +10836,9 @@ type Props_hgroup =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6815,6 +10850,7 @@ type Props_hgroup =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6834,56 +10870,119 @@ type Props_hgroup =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -6902,13 +11001,17 @@ type Props_hgroup =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 hgroup
@@ -6939,6 +11042,232 @@ _internalhgroup'
 _internalhgroup' = unsafePerformEffect (unsafeCreateDOMComponent "hgroup")
 
 
+type Props_hr =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , size :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , width :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+hr
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_hr
+  => Record attrs
+  -> JSX
+hr = element _internalhr
+
+hr' :: JSX
+hr' = hr {}
+
+_internalhr
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_hr
+  => ReactComponent (Record attrs)
+_internalhr = unsafeCoerce _internalhr'
+
+_internalhr'
+  :: ReactComponent (Record Props_hr)
+_internalhr' = unsafePerformEffect (unsafeCreateDOMComponent "hr")
+
 
 type Props_html =
   ( _aria :: Object String
@@ -6967,7 +11296,9 @@ type Props_html =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6979,6 +11310,7 @@ type Props_html =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -6999,56 +11331,119 @@ type Props_html =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -7067,13 +11462,17 @@ type Props_html =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 html
@@ -7131,7 +11530,9 @@ type Props_i =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7143,6 +11544,7 @@ type Props_i =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7162,56 +11564,119 @@ type Props_i =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -7230,13 +11695,17 @@ type Props_i =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 i
@@ -7273,6 +11742,7 @@ type Props_iframe =
   , about :: String
   , acceptCharset :: String
   , accessKey :: String
+  , allow :: String
   , allowFullScreen :: Boolean
   , allowTransparency :: Boolean
   , autoFocus :: Boolean
@@ -7287,6 +11757,7 @@ type Props_iframe =
   , colSpan :: Int
   , contentEditable :: Boolean
   , contextMenu :: String
+  , credentialless :: Boolean
   , crossOrigin :: String
   , dangerouslySetInnerHTML :: { __html :: String }
   , datatype :: String
@@ -7294,7 +11765,9 @@ type Props_iframe =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7307,6 +11780,7 @@ type Props_iframe =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7328,62 +11802,127 @@ type Props_iframe =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLoad :: EventHandler
+  , onLoadCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
   , readOnly :: Boolean
   , ref :: Ref (Nullable Node)
+  , referrerPolicy :: String
   , resource :: String
   , role :: String
   , rowSpan :: Int
@@ -7400,14 +11939,18 @@ type Props_iframe =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 iframe
@@ -7438,6 +11981,499 @@ _internaliframe'
 _internaliframe' = unsafePerformEffect (unsafeCreateDOMComponent "iframe")
 
 
+type Props_img =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , alt :: String
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , decoding :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , fetchPriority :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , height :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , loading :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , name :: String
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onError :: EventHandler
+  , onErrorCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLoad :: EventHandler
+  , onLoadCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , referrerPolicy :: String
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , sizes :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , src :: String
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , width :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+img
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_img
+  => Record attrs
+  -> JSX
+img = element _internalimg
+
+img' :: JSX
+img' = img {}
+
+_internalimg
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_img
+  => ReactComponent (Record attrs)
+_internalimg = unsafeCoerce _internalimg'
+
+_internalimg'
+  :: ReactComponent (Record Props_img)
+_internalimg' = unsafePerformEffect (unsafeCreateDOMComponent "img")
+
+
+type Props_input =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , accept :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , alt :: String
+  , autoCapitalize :: String
+  , autoComplete :: String
+  , autoCorrect :: String
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , autoSave :: String
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , checked :: Boolean
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , defaultChecked :: Boolean
+  , defaultValue :: String
+  , dir :: String
+  , disabled :: Boolean
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , form :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , height :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , list :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , max :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , min :: String
+  , minLength :: Int
+  , multiple :: Boolean
+  , name :: String
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onChange :: EventHandler
+  , onChangeCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , pattern :: String
+  , placeholder :: String
+  , popover :: String
+  , popoverTarget :: String
+  , popoverTargetAction :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , required :: Boolean
+  , resource :: String
+  , results :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , size :: Int
+  , slot :: String
+  , spellCheck :: Boolean
+  , src :: String
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , step :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , value :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , width :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+input
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_input
+  => Record attrs
+  -> JSX
+input = element _internalinput
+
+input' :: JSX
+input' = input {}
+
+_internalinput
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_input
+  => ReactComponent (Record attrs)
+_internalinput = unsafeCoerce _internalinput'
+
+_internalinput'
+  :: ReactComponent (Record Props_input)
+_internalinput' = unsafePerformEffect (unsafeCreateDOMComponent "input")
 
 
 type Props_ins =
@@ -7468,7 +12504,9 @@ type Props_ins =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7480,6 +12518,7 @@ type Props_ins =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7499,56 +12538,119 @@ type Props_ins =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -7567,13 +12669,17 @@ type Props_ins =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 ins
@@ -7631,7 +12737,9 @@ type Props_kbd =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7643,6 +12751,7 @@ type Props_kbd =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7662,56 +12771,119 @@ type Props_kbd =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -7730,13 +12902,17 @@ type Props_kbd =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 kbd
@@ -7796,8 +12972,10 @@ type Props_keygen =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7809,6 +12987,7 @@ type Props_keygen =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7829,56 +13008,119 @@ type Props_keygen =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -7897,13 +13139,17 @@ type Props_keygen =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 keygen
@@ -7961,8 +13207,10 @@ type Props_label =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7974,6 +13222,7 @@ type Props_label =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -7993,56 +13242,119 @@ type Props_label =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8061,13 +13373,17 @@ type Props_label =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 label
@@ -8125,7 +13441,9 @@ type Props_legend =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8137,6 +13455,7 @@ type Props_legend =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8156,56 +13475,119 @@ type Props_legend =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8224,13 +13606,17 @@ type Props_legend =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 legend
@@ -8288,7 +13674,9 @@ type Props_li =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8300,6 +13688,7 @@ type Props_li =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8319,56 +13708,119 @@ type Props_li =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8387,15 +13839,19 @@ type Props_li =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 li
@@ -8426,6 +13882,248 @@ _internalli'
 _internalli' = unsafePerformEffect (unsafeCreateDOMComponent "li")
 
 
+type Props_link =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , as :: String
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , blocking :: String
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , color :: String
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , disabled :: Boolean
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , fetchPriority :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , href :: String
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , imageSizes :: String
+  , imageSrcSet :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , integrity :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , media :: String
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , nonce :: String
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , precedence :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , referrerPolicy :: String
+  , rel :: String
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scope :: String
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , sizes :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , target :: String
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+link
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_link
+  => Record attrs
+  -> JSX
+link = element _internallink
+
+link' :: JSX
+link' = link {}
+
+_internallink
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_link
+  => ReactComponent (Record attrs)
+_internallink = unsafeCoerce _internallink'
+
+_internallink'
+  :: ReactComponent (Record Props_link)
+_internallink' = unsafePerformEffect (unsafeCreateDOMComponent "link")
+
 
 type Props_main =
   ( _aria :: Object String
@@ -8454,7 +14152,9 @@ type Props_main =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8466,6 +14166,7 @@ type Props_main =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8485,56 +14186,119 @@ type Props_main =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8553,13 +14317,17 @@ type Props_main =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 main
@@ -8617,7 +14385,9 @@ type Props_map =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8629,6 +14399,7 @@ type Props_map =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8649,56 +14420,119 @@ type Props_map =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8717,13 +14551,17 @@ type Props_map =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 map
@@ -8781,7 +14619,9 @@ type Props_mark =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8793,6 +14633,7 @@ type Props_mark =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8812,56 +14653,119 @@ type Props_mark =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -8880,13 +14784,17 @@ type Props_mark =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 mark
@@ -8944,7 +14852,9 @@ type Props_math =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8956,6 +14866,7 @@ type Props_math =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -8975,56 +14886,119 @@ type Props_math =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9043,13 +15017,17 @@ type Props_math =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 math
@@ -9107,7 +15085,9 @@ type Props_menu =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9119,6 +15099,7 @@ type Props_menu =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9138,56 +15119,119 @@ type Props_menu =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9206,13 +15250,17 @@ type Props_menu =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 menu
@@ -9257,7 +15305,6 @@ type Props_menuitem =
   , cellPadding :: String
   , cellSpacing :: String
   , charSet :: String
-  , children :: Array JSX
   , classID :: String
   , className :: String
   , colSpan :: Int
@@ -9268,9 +15315,12 @@ type Props_menuitem =
   , datatype :: String
   , dateTime :: String
   , dir :: String
+  , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9282,6 +15332,7 @@ type Props_menuitem =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9301,56 +15352,119 @@ type Props_menuitem =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9369,30 +15483,27 @@ type Props_menuitem =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 menuitem
-  :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
+  :: forall attrs attrs_
    . Union attrs attrs_ Props_menuitem
-  => ToJSX jsx
-  => Union (children :: Array JSX) attrsNoChildren attrsWithDuplicate
-  => Nub (children :: Array JSX | attrsNoChildren) attrs
-  => Record attrsNoChildren
-  -> jsx
+  => Record attrs
   -> JSX
-menuitem props children = element _internalmenuitem propsWithChildren
-  where
-  propsWithChildren :: { | attrs }
-  propsWithChildren = Record.merge { children: toJSX children } props
+menuitem = element _internalmenuitem
 
-menuitem' :: forall jsx. ToJSX jsx => jsx -> JSX
+menuitem' :: JSX
 menuitem' = menuitem {}
 
 _internalmenuitem
@@ -9405,6 +15516,232 @@ _internalmenuitem'
   :: ReactComponent (Record Props_menuitem)
 _internalmenuitem' = unsafePerformEffect (unsafeCreateDOMComponent "menuitem")
 
+
+type Props_meta =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , content :: String
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , name :: String
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+meta
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_meta
+  => Record attrs
+  -> JSX
+meta = element _internalmeta
+
+meta' :: JSX
+meta' = meta {}
+
+_internalmeta
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_meta
+  => ReactComponent (Record attrs)
+_internalmeta = unsafeCoerce _internalmeta'
+
+_internalmeta'
+  :: ReactComponent (Record Props_meta)
+_internalmeta' = unsafePerformEffect (unsafeCreateDOMComponent "meta")
 
 
 type Props_meter =
@@ -9434,7 +15771,9 @@ type Props_meter =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9447,6 +15786,7 @@ type Props_meter =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9469,57 +15809,120 @@ type Props_meter =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
   , optimum :: String
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9538,14 +15941,18 @@ type Props_meter =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 meter
@@ -9603,7 +16010,9 @@ type Props_nav =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9615,6 +16024,7 @@ type Props_nav =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9634,56 +16044,119 @@ type Props_nav =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9702,13 +16175,17 @@ type Props_nav =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 nav
@@ -9766,7 +16243,9 @@ type Props_noscript =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9778,6 +16257,7 @@ type Props_noscript =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9797,56 +16277,119 @@ type Props_noscript =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -9865,13 +16408,17 @@ type Props_noscript =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 noscript
@@ -9930,8 +16477,10 @@ type Props_object =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9944,6 +16493,7 @@ type Props_object =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -9964,56 +16514,119 @@ type Props_object =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10032,15 +16645,19 @@ type Props_object =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 object
@@ -10098,7 +16715,9 @@ type Props_ol =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10110,6 +16729,7 @@ type Props_ol =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10129,56 +16749,119 @@ type Props_ol =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10199,14 +16882,18 @@ type Props_ol =
   , start :: Int
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 ol
@@ -10265,7 +16952,9 @@ type Props_optgroup =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10277,6 +16966,7 @@ type Props_optgroup =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10297,56 +16987,119 @@ type Props_optgroup =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10365,13 +17118,17 @@ type Props_optgroup =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 optgroup
@@ -10430,7 +17187,9 @@ type Props_option =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10442,6 +17201,7 @@ type Props_option =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10462,56 +17222,119 @@ type Props_option =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10531,14 +17354,18 @@ type Props_option =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 option
@@ -10596,8 +17423,10 @@ type Props_output =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10609,6 +17438,7 @@ type Props_output =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10629,56 +17459,119 @@ type Props_output =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10697,13 +17590,17 @@ type Props_output =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 output
@@ -10761,7 +17658,9 @@ type Props_p =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10773,6 +17672,7 @@ type Props_p =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10792,56 +17692,119 @@ type Props_p =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -10860,13 +17823,17 @@ type Props_p =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 p
@@ -10897,6 +17864,233 @@ _internalp'
 _internalp' = unsafePerformEffect (unsafeCreateDOMComponent "p")
 
 
+type Props_param =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , name :: String
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , value :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+param
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_param
+  => Record attrs
+  -> JSX
+param = element _internalparam
+
+param' :: JSX
+param' = param {}
+
+_internalparam
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_param
+  => ReactComponent (Record attrs)
+_internalparam = unsafeCoerce _internalparam'
+
+_internalparam'
+  :: ReactComponent (Record Props_param)
+_internalparam' = unsafePerformEffect (unsafeCreateDOMComponent "param")
+
 
 type Props_picture =
   ( _aria :: Object String
@@ -10925,7 +18119,9 @@ type Props_picture =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10937,6 +18133,7 @@ type Props_picture =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -10956,56 +18153,119 @@ type Props_picture =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11024,13 +18284,17 @@ type Props_picture =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 picture
@@ -11088,7 +18352,9 @@ type Props_pre =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11100,6 +18366,7 @@ type Props_pre =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11119,56 +18386,119 @@ type Props_pre =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11187,14 +18517,18 @@ type Props_pre =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 pre
@@ -11252,7 +18586,9 @@ type Props_progress =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11264,6 +18600,7 @@ type Props_progress =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11284,56 +18621,119 @@ type Props_progress =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11352,14 +18752,18 @@ type Props_progress =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 progress
@@ -11418,7 +18822,9 @@ type Props_q =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11430,6 +18836,7 @@ type Props_q =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11449,56 +18856,119 @@ type Props_q =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11517,13 +18987,17 @@ type Props_q =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 q
@@ -11581,7 +19055,9 @@ type Props_rb =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11593,6 +19069,7 @@ type Props_rb =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11612,56 +19089,119 @@ type Props_rb =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11680,13 +19220,17 @@ type Props_rb =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 rb
@@ -11744,7 +19288,9 @@ type Props_rp =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11756,6 +19302,7 @@ type Props_rp =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11775,56 +19322,119 @@ type Props_rp =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -11843,13 +19453,17 @@ type Props_rp =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 rp
@@ -11907,7 +19521,9 @@ type Props_rt =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11919,6 +19535,7 @@ type Props_rt =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -11938,56 +19555,119 @@ type Props_rt =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12006,13 +19686,17 @@ type Props_rt =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 rt
@@ -12070,7 +19754,9 @@ type Props_rtc =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12082,6 +19768,7 @@ type Props_rtc =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -12101,56 +19788,119 @@ type Props_rtc =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12169,13 +19919,17 @@ type Props_rtc =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 rtc
@@ -12233,7 +19987,9 @@ type Props_ruby =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12245,6 +20001,7 @@ type Props_ruby =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -12264,56 +20021,119 @@ type Props_ruby =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12332,13 +20152,17 @@ type Props_ruby =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 ruby
@@ -12396,7 +20220,9 @@ type Props_s =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12408,6 +20234,7 @@ type Props_s =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -12427,56 +20254,119 @@ type Props_s =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12495,13 +20385,17 @@ type Props_s =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 s
@@ -12559,7 +20453,9 @@ type Props_samp =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12571,6 +20467,7 @@ type Props_samp =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -12590,56 +20487,119 @@ type Props_samp =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12658,13 +20618,17 @@ type Props_samp =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 samp
@@ -12706,6 +20670,7 @@ type Props_script =
   , async :: Boolean
   , autoFocus :: Boolean
   , autoPlay :: Boolean
+  , blocking :: String
   , capture :: Boolean
   , cellPadding :: String
   , cellSpacing :: String
@@ -12724,7 +20689,10 @@ type Props_script =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , fetchPriority :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12736,6 +20704,7 @@ type Props_script =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , integrity :: String
@@ -12754,64 +20723,129 @@ type Props_script =
   , maxLength :: Int
   , mediaGroup :: String
   , minLength :: Int
+  , noModule :: Boolean
   , noValidate :: Boolean
   , nonce :: String
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
   , readOnly :: Boolean
   , ref :: Ref (Nullable Node)
+  , referrerPolicy :: String
   , resource :: String
   , role :: String
   , rowSpan :: Int
@@ -12826,14 +20860,18 @@ type Props_script =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 script
@@ -12864,6 +20902,239 @@ _internalscript'
 _internalscript' = unsafePerformEffect (unsafeCreateDOMComponent "script")
 
 
+type Props_search =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , children :: Array JSX
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+search
+  :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
+   . Union attrs attrs_ Props_search
+  => ToJSX jsx
+  => Union (children :: Array JSX) attrsNoChildren attrsWithDuplicate
+  => Nub (children :: Array JSX | attrsNoChildren) attrs
+  => Record attrsNoChildren
+  -> jsx
+  -> JSX
+search props children = element _internalsearch propsWithChildren
+  where
+  propsWithChildren :: { | attrs }
+  propsWithChildren = Record.merge { children: toJSX children } props
+
+search' :: forall jsx. ToJSX jsx => jsx -> JSX
+search' = search {}
+
+_internalsearch
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_search
+  => ReactComponent (Record attrs)
+_internalsearch = unsafeCoerce _internalsearch'
+
+_internalsearch'
+  :: ReactComponent (Record Props_search)
+_internalsearch' = unsafePerformEffect (unsafeCreateDOMComponent "search")
+
+
 type Props_section =
   ( _aria :: Object String
   , _data :: Object String
@@ -12891,7 +21162,9 @@ type Props_section =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12903,6 +21176,7 @@ type Props_section =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -12922,56 +21196,119 @@ type Props_section =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -12990,13 +21327,17 @@ type Props_section =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 section
@@ -13057,8 +21398,10 @@ type Props_select =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13070,6 +21413,7 @@ type Props_select =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13091,57 +21435,121 @@ type Props_select =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onChange :: EventHandler
+  , onChangeCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13162,14 +21570,18 @@ type Props_select =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 select
@@ -13227,7 +21639,9 @@ type Props_slot =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13239,6 +21653,7 @@ type Props_slot =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13259,56 +21674,119 @@ type Props_slot =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13327,13 +21805,17 @@ type Props_slot =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 slot
@@ -13391,7 +21873,9 @@ type Props_small =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13403,6 +21887,7 @@ type Props_small =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13422,56 +21907,119 @@ type Props_small =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13490,13 +22038,17 @@ type Props_small =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 small
@@ -13527,6 +22079,234 @@ _internalsmall'
 _internalsmall' = unsafePerformEffect (unsafeCreateDOMComponent "small")
 
 
+type Props_source =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , media :: String
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , sizes :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , src :: String
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , type :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+source
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_source
+  => Record attrs
+  -> JSX
+source = element _internalsource
+
+source' :: JSX
+source' = source {}
+
+_internalsource
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_source
+  => ReactComponent (Record attrs)
+_internalsource = unsafeCoerce _internalsource'
+
+_internalsource'
+  :: ReactComponent (Record Props_source)
+_internalsource' = unsafePerformEffect (unsafeCreateDOMComponent "source")
+
 
 type Props_span =
   ( _aria :: Object String
@@ -13555,7 +22335,9 @@ type Props_span =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13567,6 +22349,7 @@ type Props_span =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13586,56 +22369,119 @@ type Props_span =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13654,13 +22500,17 @@ type Props_span =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 span
@@ -13718,7 +22568,9 @@ type Props_strong =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13730,6 +22582,7 @@ type Props_strong =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13749,56 +22602,119 @@ type Props_strong =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13817,13 +22733,17 @@ type Props_strong =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 strong
@@ -13864,6 +22784,7 @@ type Props_style =
   , allowTransparency :: Boolean
   , autoFocus :: Boolean
   , autoPlay :: Boolean
+  , blocking :: String
   , capture :: Boolean
   , cellPadding :: String
   , cellSpacing :: String
@@ -13881,18 +22802,22 @@ type Props_style =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
   , formTarget :: String
   , frameBorder :: String
   , hidden :: Boolean
+  , href :: String
   , hrefLang :: String
   , htmlFor :: String
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -13914,56 +22839,120 @@ type Props_style =
   , noValidate :: Boolean
   , nonce :: String
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , precedence :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -13982,15 +22971,18 @@ type Props_style =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
-  , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 style
@@ -14048,7 +23040,9 @@ type Props_sub =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14060,6 +23054,7 @@ type Props_sub =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14079,56 +23074,119 @@ type Props_sub =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14147,13 +23205,17 @@ type Props_sub =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 sub
@@ -14211,7 +23273,9 @@ type Props_summary =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14223,6 +23287,7 @@ type Props_summary =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14242,56 +23307,119 @@ type Props_summary =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14310,13 +23438,17 @@ type Props_summary =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 summary
@@ -14374,7 +23506,9 @@ type Props_sup =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14386,6 +23520,7 @@ type Props_sup =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14405,56 +23540,119 @@ type Props_sup =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14473,13 +23671,17 @@ type Props_sup =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 sup
@@ -14510,7 +23712,6 @@ _internalsup'
 _internalsup' = unsafePerformEffect (unsafeCreateDOMComponent "sup")
 
 
-
 type Props_table =
   ( _aria :: Object String
   , _data :: Object String
@@ -14538,7 +23739,9 @@ type Props_table =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14550,6 +23753,7 @@ type Props_table =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14569,56 +23773,119 @@ type Props_table =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14638,14 +23905,18 @@ type Props_table =
   , style :: CSS
   , summary :: String
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 table
@@ -14703,7 +23974,9 @@ type Props_tbody =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14715,6 +23988,7 @@ type Props_tbody =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14734,56 +24008,119 @@ type Props_tbody =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14802,13 +24139,17 @@ type Props_tbody =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 tbody
@@ -14866,7 +24207,9 @@ type Props_td =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14880,6 +24223,7 @@ type Props_td =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -14899,56 +24243,119 @@ type Props_td =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -14968,14 +24375,18 @@ type Props_td =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 td
@@ -15033,7 +24444,9 @@ type Props_template =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15045,6 +24458,7 @@ type Props_template =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15064,56 +24478,119 @@ type Props_template =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15132,13 +24609,17 @@ type Props_template =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 template
@@ -15202,8 +24683,10 @@ type Props_textarea =
   , disabled :: Boolean
   , draggable :: Boolean
   , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
   , form :: String
-  , formAction :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15215,6 +24698,7 @@ type Props_textarea =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15235,58 +24719,122 @@ type Props_textarea =
   , name :: String
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onChange :: EventHandler
+  , onChangeCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
   , placeholder :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15307,15 +24855,19 @@ type Props_textarea =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
   , value :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
   , wrap :: String
+  , writingSuggestions :: String
   )
 
 textarea
@@ -15373,7 +24925,9 @@ type Props_tfoot =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15385,6 +24939,7 @@ type Props_tfoot =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15404,56 +24959,119 @@ type Props_tfoot =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15472,13 +25090,17 @@ type Props_tfoot =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 tfoot
@@ -15536,7 +25158,9 @@ type Props_th =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15550,6 +25174,7 @@ type Props_th =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15569,56 +25194,119 @@ type Props_th =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15638,14 +25326,18 @@ type Props_th =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 th
@@ -15703,7 +25395,9 @@ type Props_thead =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15715,6 +25409,7 @@ type Props_thead =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15734,56 +25429,119 @@ type Props_thead =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15802,13 +25560,17 @@ type Props_thead =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 thead
@@ -15866,7 +25628,9 @@ type Props_time =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15878,6 +25642,7 @@ type Props_time =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -15897,56 +25662,119 @@ type Props_time =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -15965,13 +25793,17 @@ type Props_time =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 time
@@ -16029,7 +25861,9 @@ type Props_title =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16041,6 +25875,7 @@ type Props_title =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16060,56 +25895,119 @@ type Props_title =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -16128,13 +26026,17 @@ type Props_title =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 title
@@ -16192,7 +26094,9 @@ type Props_tr =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16204,6 +26108,7 @@ type Props_tr =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16223,56 +26128,119 @@ type Props_tr =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -16291,13 +26259,17 @@ type Props_tr =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 tr
@@ -16328,6 +26300,234 @@ _internaltr'
 _internaltr' = unsafePerformEffect (unsafeCreateDOMComponent "tr")
 
 
+type Props_track =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , default :: Boolean
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , kind :: String
+  , label :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , src :: String
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+track
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_track
+  => Record attrs
+  -> JSX
+track = element _internaltrack
+
+track' :: JSX
+track' = track {}
+
+_internaltrack
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_track
+  => ReactComponent (Record attrs)
+_internaltrack = unsafeCoerce _internaltrack'
+
+_internaltrack'
+  :: ReactComponent (Record Props_track)
+_internaltrack' = unsafePerformEffect (unsafeCreateDOMComponent "track")
+
 
 type Props_u =
   ( _aria :: Object String
@@ -16356,7 +26556,9 @@ type Props_u =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16368,6 +26570,7 @@ type Props_u =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16387,56 +26590,119 @@ type Props_u =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -16455,13 +26721,17 @@ type Props_u =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 u
@@ -16519,7 +26789,9 @@ type Props_ul =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16531,6 +26803,7 @@ type Props_ul =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16550,56 +26823,119 @@ type Props_ul =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -16618,14 +26954,18 @@ type Props_ul =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , type :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 ul
@@ -16683,7 +27023,9 @@ type Props_var =
   , dir :: String
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16695,6 +27037,7 @@ type Props_var =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16714,56 +27057,119 @@ type Props_var =
   , minLength :: Int
   , noValidate :: Boolean
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
   , prefix :: String
   , property :: String
   , radioGroup :: String
@@ -16782,13 +27188,17 @@ type Props_var =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 var
@@ -16845,9 +27255,13 @@ type Props_video =
   , datatype :: String
   , dateTime :: String
   , dir :: String
+  , disablePictureInPicture :: Boolean
+  , disableRemotePlayback :: Boolean
   , draggable :: Boolean
   , encType :: String
-  , formAction :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16860,6 +27274,7 @@ type Props_video =
   , httpEquiv :: String
   , icon :: String
   , id :: String
+  , inert :: Boolean
   , inlist :: String
   , inputMode :: String
   , is :: String
@@ -16881,81 +27296,166 @@ type Props_video =
   , muted :: Boolean
   , noValidate :: Boolean
   , onAbort :: EventHandler
+  , onAbortCapture :: EventHandler
   , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
   , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
   , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
   , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
   , onCanPlay :: EventHandler
+  , onCanPlayCapture :: EventHandler
   , onCanPlayThrough :: EventHandler
+  , onCanPlayThroughCapture :: EventHandler
   , onClick :: EventHandler
+  , onClickCapture :: EventHandler
   , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
   , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
   , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
   , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
   , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
   , onCut :: EventHandler
+  , onCutCapture :: EventHandler
   , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
   , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
   , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
   , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
   , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
   , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
   , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
   , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
   , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
   , onDurationChange :: EventHandler
+  , onDurationChangeCapture :: EventHandler
   , onEmptied :: EventHandler
+  , onEmptiedCapture :: EventHandler
   , onEncrypted :: EventHandler
+  , onEncryptedCapture :: EventHandler
   , onEnded :: EventHandler
+  , onEndedCapture :: EventHandler
   , onError :: EventHandler
+  , onErrorCapture :: EventHandler
   , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
   , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
   , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
   , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
   , onLoadStart :: EventHandler
+  , onLoadStartCapture :: EventHandler
   , onLoadedData :: EventHandler
+  , onLoadedDataCapture :: EventHandler
   , onLoadedMetadata :: EventHandler
+  , onLoadedMetadataCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
   , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
   , onMouseLeave :: EventHandler
   , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
   , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
   , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
   , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
   , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
   , onPause :: EventHandler
+  , onPauseCapture :: EventHandler
   , onPlay :: EventHandler
+  , onPlayCapture :: EventHandler
   , onPlaying :: EventHandler
+  , onPlayingCapture :: EventHandler
   , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
   , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
   , onPointerEnter :: EventHandler
   , onPointerLeave :: EventHandler
   , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
   , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
   , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
   , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
   , onProgress :: EventHandler
+  , onProgressCapture :: EventHandler
   , onRateChange :: EventHandler
+  , onRateChangeCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
   , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
   , onSeeked :: EventHandler
+  , onSeekedCapture :: EventHandler
   , onSeeking :: EventHandler
+  , onSeekingCapture :: EventHandler
   , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
   , onStalled :: EventHandler
+  , onStalledCapture :: EventHandler
   , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
   , onSuspend :: EventHandler
+  , onSuspendCapture :: EventHandler
   , onTimeUpdate :: EventHandler
+  , onTimeUpdateCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
   , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
   , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
   , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
   , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
   , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
   , onVolumeChange :: EventHandler
+  , onVolumeChangeCapture :: EventHandler
   , onWaiting :: EventHandler
+  , onWaitingCapture :: EventHandler
   , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
   , playsInline :: Boolean
+  , popover :: String
   , poster :: String
   , prefix :: String
   , preload :: String
@@ -16977,14 +27477,18 @@ type Props_video =
   , srcSet :: String
   , style :: CSS
   , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
   , tabIndex :: Int
   , title :: String
+  , translate :: String
   , typeof :: String
-  , unselectable :: Boolean
+  , unselectable :: String
   , useMap :: String
+  , virtualKeyboardPolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
+  , writingSuggestions :: String
   )
 
 video
@@ -17014,4 +27518,228 @@ _internalvideo'
   :: ReactComponent (Record Props_video)
 _internalvideo' = unsafePerformEffect (unsafeCreateDOMComponent "video")
 
+
+type Props_wbr =
+  ( _aria :: Object String
+  , _data :: Object String
+  , about :: String
+  , acceptCharset :: String
+  , accessKey :: String
+  , allowFullScreen :: Boolean
+  , allowTransparency :: Boolean
+  , autoFocus :: Boolean
+  , autoPlay :: Boolean
+  , capture :: Boolean
+  , cellPadding :: String
+  , cellSpacing :: String
+  , charSet :: String
+  , classID :: String
+  , className :: String
+  , colSpan :: Int
+  , contentEditable :: Boolean
+  , contextMenu :: String
+  , crossOrigin :: String
+  , dangerouslySetInnerHTML :: { __html :: String }
+  , datatype :: String
+  , dateTime :: String
+  , dir :: String
+  , draggable :: Boolean
+  , encType :: String
+  , enterKeyHint :: String
+  , exportParts :: String
+  , formAction :: FormAction
+  , formEncType :: String
+  , formMethod :: String
+  , formNoValidate :: Boolean
+  , formTarget :: String
+  , frameBorder :: String
+  , hidden :: Boolean
+  , hrefLang :: String
+  , htmlFor :: String
+  , httpEquiv :: String
+  , icon :: String
+  , id :: String
+  , inert :: Boolean
+  , inlist :: String
+  , inputMode :: String
+  , is :: String
+  , itemID :: String
+  , itemProp :: String
+  , itemRef :: String
+  , itemScope :: Boolean
+  , itemType :: String
+  , key :: String
+  , keyParams :: String
+  , keyType :: String
+  , lang :: String
+  , marginHeight :: String
+  , marginWidth :: String
+  , maxLength :: Int
+  , mediaGroup :: String
+  , minLength :: Int
+  , noValidate :: Boolean
+  , onAnimationEnd :: EventHandler
+  , onAnimationEndCapture :: EventHandler
+  , onAnimationIteration :: EventHandler
+  , onAnimationIterationCapture :: EventHandler
+  , onAnimationStart :: EventHandler
+  , onAnimationStartCapture :: EventHandler
+  , onAuxClick :: EventHandler
+  , onAuxClickCapture :: EventHandler
+  , onBeforeInput :: EventHandler
+  , onBeforeInputCapture :: EventHandler
+  , onBeforeToggle :: EventHandler
+  , onBeforeToggleCapture :: EventHandler
+  , onBlur :: EventHandler
+  , onBlurCapture :: EventHandler
+  , onClick :: EventHandler
+  , onClickCapture :: EventHandler
+  , onCompositionEnd :: EventHandler
+  , onCompositionEndCapture :: EventHandler
+  , onCompositionStart :: EventHandler
+  , onCompositionStartCapture :: EventHandler
+  , onCompositionUpdate :: EventHandler
+  , onCompositionUpdateCapture :: EventHandler
+  , onContextMenu :: EventHandler
+  , onContextMenuCapture :: EventHandler
+  , onCopy :: EventHandler
+  , onCopyCapture :: EventHandler
+  , onCut :: EventHandler
+  , onCutCapture :: EventHandler
+  , onDoubleClick :: EventHandler
+  , onDoubleClickCapture :: EventHandler
+  , onDrag :: EventHandler
+  , onDragCapture :: EventHandler
+  , onDragEnd :: EventHandler
+  , onDragEndCapture :: EventHandler
+  , onDragEnter :: EventHandler
+  , onDragEnterCapture :: EventHandler
+  , onDragExit :: EventHandler
+  , onDragExitCapture :: EventHandler
+  , onDragLeave :: EventHandler
+  , onDragLeaveCapture :: EventHandler
+  , onDragOver :: EventHandler
+  , onDragOverCapture :: EventHandler
+  , onDragStart :: EventHandler
+  , onDragStartCapture :: EventHandler
+  , onDrop :: EventHandler
+  , onDropCapture :: EventHandler
+  , onFocus :: EventHandler
+  , onFocusCapture :: EventHandler
+  , onGotPointerCapture :: EventHandler
+  , onInvalid :: EventHandler
+  , onInvalidCapture :: EventHandler
+  , onKeyDown :: EventHandler
+  , onKeyDownCapture :: EventHandler
+  , onKeyPress :: EventHandler
+  , onKeyPressCapture :: EventHandler
+  , onKeyUp :: EventHandler
+  , onKeyUpCapture :: EventHandler
+  , onLostPointerCapture :: EventHandler
+  , onMouseDown :: EventHandler
+  , onMouseDownCapture :: EventHandler
+  , onMouseEnter :: EventHandler
+  , onMouseLeave :: EventHandler
+  , onMouseMove :: EventHandler
+  , onMouseMoveCapture :: EventHandler
+  , onMouseOut :: EventHandler
+  , onMouseOutCapture :: EventHandler
+  , onMouseOver :: EventHandler
+  , onMouseOverCapture :: EventHandler
+  , onMouseUp :: EventHandler
+  , onMouseUpCapture :: EventHandler
+  , onPaste :: EventHandler
+  , onPasteCapture :: EventHandler
+  , onPointerCancel :: EventHandler
+  , onPointerCancelCapture :: EventHandler
+  , onPointerDown :: EventHandler
+  , onPointerDownCapture :: EventHandler
+  , onPointerEnter :: EventHandler
+  , onPointerLeave :: EventHandler
+  , onPointerMove :: EventHandler
+  , onPointerMoveCapture :: EventHandler
+  , onPointerOut :: EventHandler
+  , onPointerOutCapture :: EventHandler
+  , onPointerOver :: EventHandler
+  , onPointerOverCapture :: EventHandler
+  , onPointerUp :: EventHandler
+  , onPointerUpCapture :: EventHandler
+  , onReset :: EventHandler
+  , onResetCapture :: EventHandler
+  , onResize :: EventHandler
+  , onResizeCapture :: EventHandler
+  , onScroll :: EventHandler
+  , onScrollCapture :: EventHandler
+  , onScrollEnd :: EventHandler
+  , onScrollEndCapture :: EventHandler
+  , onSelect :: EventHandler
+  , onSelectCapture :: EventHandler
+  , onSubmit :: EventHandler
+  , onSubmitCapture :: EventHandler
+  , onToggle :: EventHandler
+  , onToggleCapture :: EventHandler
+  , onTouchCancel :: EventHandler
+  , onTouchCancelCapture :: EventHandler
+  , onTouchEnd :: EventHandler
+  , onTouchEndCapture :: EventHandler
+  , onTouchMove :: EventHandler
+  , onTouchMoveCapture :: EventHandler
+  , onTouchStart :: EventHandler
+  , onTouchStartCapture :: EventHandler
+  , onTransitionEnd :: EventHandler
+  , onTransitionEndCapture :: EventHandler
+  , onWheel :: EventHandler
+  , onWheelCapture :: EventHandler
+  , part :: String
+  , popover :: String
+  , prefix :: String
+  , property :: String
+  , radioGroup :: String
+  , readOnly :: Boolean
+  , ref :: Ref (Nullable Node)
+  , resource :: String
+  , role :: String
+  , rowSpan :: Int
+  , scoped :: Boolean
+  , seamless :: Boolean
+  , security :: String
+  , slot :: String
+  , spellCheck :: Boolean
+  , srcDoc :: JSX
+  , srcLang :: String
+  , srcSet :: String
+  , style :: CSS
+  , suppressContentEditableWarning :: Boolean
+  , suppressHydrationWarning :: Boolean
+  , tabIndex :: Int
+  , title :: String
+  , translate :: String
+  , typeof :: String
+  , unselectable :: String
+  , useMap :: String
+  , virtualKeyboardPolicy :: String
+  , vocab :: String
+  , wmode :: String
+  , writingSuggestions :: String
+  )
+
+wbr
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_wbr
+  => Record attrs
+  -> JSX
+wbr = element _internalwbr
+
+wbr' :: JSX
+wbr' = wbr {}
+
+_internalwbr
+  :: forall attrs attrs_
+   . Union attrs attrs_ Props_wbr
+  => ReactComponent (Record attrs)
+_internalwbr = unsafeCoerce _internalwbr'
+
+_internalwbr'
+  :: ReactComponent (Record Props_wbr)
+_internalwbr' = unsafePerformEffect (unsafeCreateDOMComponent "wbr")
 

@@ -109,8 +109,3 @@ windowEvent
 windowEvent = windowEvents <<< pure
 
 foreign import unsafeWindowEventTarget :: EventTarget
-
--- | Hide "unused ffi export" warning.
--- | The export is required to prevent
--- | PS' bundler from stripping it out.
-foreign import _passiveSupported :: Void

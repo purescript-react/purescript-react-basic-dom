@@ -1,8 +1,7 @@
 -- | ------------------------------------------------------------
 -- | THIS FILE IS GENERATED -- DO NOT EDIT IT
 -- | Instead edit files under 'codegen/' dir and regenerate with:
--- |     npm install
--- |     node ./index.js
+-- |     pnpm run codegen
 -- | ------------------------------------------------------------
 
 module React.Basic.DOM.SVG where
@@ -4647,6 +4646,34 @@ _set'
   :: ReactComponent (Record (SharedSVGProps Props_set))
 _set' = unsafePerformEffect (unsafeCreateDOMComponent "set")
 
+type Props_solidColor =
+  ( _aria :: Object String
+  , _data :: Object String
+  , children :: Array JSX
+  , key :: String
+  , ref :: Ref (Nullable Node)
+  )
+
+solidColor
+  :: forall attrs attrs_
+   . Union attrs attrs_ (SharedSVGProps Props_solidColor)
+  => Record attrs
+  -> JSX
+solidColor = element solidColor'
+
+solidColor_ :: Array JSX -> JSX
+solidColor_ children = solidColor { children }
+
+solidColor'
+  :: forall attrs attrs_
+   . Union attrs attrs_ (SharedSVGProps Props_solidColor)
+  => ReactComponent (Record attrs)
+solidColor' = unsafeCoerce _solidColor'
+
+_solidColor'
+  :: ReactComponent (Record (SharedSVGProps Props_solidColor))
+_solidColor' = unsafePerformEffect (unsafeCreateDOMComponent "solidColor")
+
 type Props_stop =
   ( _aria :: Object String
   , _data :: Object String
@@ -5029,6 +5056,7 @@ type Props_symbol =
   , fontWeight :: String
   , glyphOrientationHorizontal :: String
   , glyphOrientationVertical :: String
+  , height :: String
   , imageRendering :: String
   , kerning :: String
   , key :: String
@@ -5062,8 +5090,11 @@ type Props_symbol =
   , unicodeBidi :: String
   , viewBox :: String
   , visibility :: String
+  , width :: String
   , wordSpacing :: String
   , writingMode :: String
+  , x :: String
+  , y :: String
   )
 
 symbol
