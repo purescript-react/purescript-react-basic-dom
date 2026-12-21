@@ -1,0 +1,39 @@
+package:
+  name: react-basic-dom
+  publish:
+    version: 8.0.0
+    license: Apache-2.0
+    location:
+      githubOwner: arazorda
+      githubRepo: purescript-react-basic-dom
+  dependencies:
+    - aff: ">=7.0.0 <8.0.0"
+    - aff-promise: ">=4.0.0 <5.0.0"
+    - arrays: ">=7.0.0 <8.0.0"
+    - effect: ">=4.0.0 <5.0.0"
+    - exceptions: ">=6.0.0 <7.0.0"
+    - foldable-traversable: ">=6.0.0 <7.0.0"
+    - foreign-object: ">=4.0.0 <5.0.0"
+    - functions: ">=6.0.0 <7.0.0"
+    - maybe: ">=6.0.0 <7.0.0"
+    - nullable: ">=6.0.0 <7.0.0"
+    - prelude: ">=6.0.0 <7.0.0"
+    - react-basic: ">=17.0.0 <18.0.0"
+    - record: ">=4.0.0 <5.0.0"
+    - unsafe-coerce: ">=6.0.0 <7.0.0"
+    - web-dom: ">=6.0.0 <7.0.0"
+    - web-events: ">=4.0.0 <5.0.0"
+    - web-file: ">=4.0.0 <5.0.0"
+    - web-html: ">=4.0.0 <5.0.0"
+    - web-xhr: ">=5.0.0 <6.0.0"
+  test:
+    main: Test.Main
+    dependencies:
+      - aff: ">=7.0.0 <8.0.0"
+      - datetime: ">=6.0.0 <7.0.0"
+      - exceptions: ">=6.0.0 <7.0.0"
+      - refs: ">=6.0.0 <7.0.0"
+      - spec: ">=8.0.0 <9.0.0"
+      - spec-node: ">=0.0.3 <1.0.0"
+      - strings: ">=6.0.0 <7.0.0"
+workspace: {}

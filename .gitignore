@@ -1,14 +1,10 @@
-/bower_components/
 /node_modules/
-/.pulp-cache/
 /output/
-/output-pulp/
-/.psc-package/
-/.psc*
+/.spago/
 /.purs*
 /.psa*
 /.vscode/
-/.spago/
 .direnv
 *.swp
-/generated-docs
+/generated-docs/
+/.spec-results
