@@ -37,6 +37,7 @@ import Effect.Exception (Error)
 import Effect.Uncurried (EffectFn1)
 import Prim.Row (class Union)
 import React.Basic (JSX)
+import React.Basic.DOM.Form (FormState)
 
 type ServerOptions =
   ( identifierPrefix :: String
@@ -89,7 +90,8 @@ foreign import data PostponedState :: Type
 -- | build-time prerendering and request-time resuming.
 foreign import serializePostponedState :: PostponedState -> String
 
--- | Parse a previously serialized JSON `PostponedState`.
+-- | Parse a `PostponedState` previously serialized by the same version of React.
+-- | Checks the outer structure only. Use trusted data from your own prerender.
 parsePostponedState :: String -> Maybe PostponedState
 parsePostponedState = parsePostponedState_ Nothing Just
 
@@ -104,6 +106,7 @@ foreign import data ReadableStream :: Type
 
 type ReadableStreamOptions =
   ( identifierPrefix :: String
+  , formState :: FormState
   , namespaceURI :: String
   , nonce :: String
   , bootstrapScriptContent :: String
@@ -159,6 +162,7 @@ foreign import data PipeableStream :: Type
 
 type PipeableStreamOptions =
   ( identifierPrefix :: String
+  , formState :: FormState
   , namespaceURI :: String
   , nonce :: String
   , bootstrapScriptContent :: String

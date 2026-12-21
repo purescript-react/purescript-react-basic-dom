@@ -9,5 +9,6 @@ export const prerenderToNodeStream_ = (jsx, options) => () =>
 export const resumeAndPrerender_ = (jsx, postponedState, options) => () =>
   ReactDOMStatic.resumeAndPrerender(jsx, postponedState, options);
 
-export const resumeAndPrerenderToNodeStream_ = (jsx, postponedState, options) => () =>
-  ReactDOMStatic.resumeAndPrerenderToNodeStream(jsx, postponedState, options);
+export const resumeAndPrerenderToNodeStream_ =
+  (jsx, postponedState, options) => () =>
+    ReactDOMStatic.resumeAndPrerenderToNodeStream(jsx, postponedState, options);

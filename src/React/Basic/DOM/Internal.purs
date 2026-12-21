@@ -4,7 +4,7 @@ import Prelude
 import Data.Nullable (Nullable)
 import Effect (Effect)
 import React.Basic (JSX, ReactComponent, Ref, element)
-import React.Basic.Events (EventHandler)
+import React.Basic.DOM.SVGEvents (SVGEvents)
 import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Node)
 
@@ -51,12 +51,10 @@ callbackRefWithCleanup = callbackRefWithCleanup_
 
 foreign import callbackRefWithCleanup_ :: (Nullable Node -> Effect (Effect Unit)) -> Ref (Nullable Node)
 
--- Standard props shared by all SVG elements.
--- The string props are from MDN, and the
--- event handlers are the same as in SharedProps
--- (the same events should work for SVG elements)
+-- Standard attributes and generated event handlers shared by all SVG elements.
 type SharedSVGProps specific
-  = ( id :: String
+  = SVGEvents
+    ( id :: String
     , className :: String
     , style :: CSS
     , tabIndex :: String
@@ -73,16 +71,6 @@ type SharedSVGProps specific
     , xmlSpace :: String
     , xmlns :: String
     , xmlnsXlink :: String
-    , onBlur :: EventHandler
-    , onClick :: EventHandler
-    , onFocus :: EventHandler
-    , onMouseDown :: EventHandler
-    , onMouseEnter :: EventHandler
-    , onMouseLeave :: EventHandler
-    , onMouseMove :: EventHandler
-    , onMouseOut :: EventHandler
-    , onMouseOver :: EventHandler
-    , onMouseUp :: EventHandler
     | specific
     )
 

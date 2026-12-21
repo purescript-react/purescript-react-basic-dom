@@ -24,10 +24,32 @@ export const resumeToPipeableStream_ = (jsx, postponedState, options) => () =>
 
 export const serializePostponedState = (postponed) => JSON.stringify(postponed);
 
+const isRecord = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+
+// React owns the nested replay data. Check the fields used to start a resume
+// without attempting to decode individual React fibers or resource entries.
+function isPostponedState(state) {
+  return (
+    isRecord(state) &&
+    Number.isInteger(state.nextSegmentId) &&
+    state.nextSegmentId >= 0 &&
+    Number.isInteger(state.progressiveChunkSize) &&
+    isRecord(state.rootFormatContext) &&
+    Number.isInteger(state.rootFormatContext.insertionMode) &&
+    isRecord(state.resumableState) &&
+    typeof state.resumableState.idPrefix === "string" &&
+    Array.isArray(state.replayNodes) &&
+    (state.replaySlots === null ||
+      Number.isInteger(state.replaySlots) ||
+      isRecord(state.replaySlots))
+  );
+}
+
 export const parsePostponedState_ = (nothing) => (just) => (str) => {
   try {
     const parsed = JSON.parse(str);
-    return parsed != null && typeof parsed === "object" ? just(parsed) : nothing;
+    return isPostponedState(parsed) ? just(parsed) : nothing;
   } catch {
     return nothing;
   }

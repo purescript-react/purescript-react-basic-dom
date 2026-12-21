@@ -23,7 +23,6 @@
     "dir",
     "draggable",
     "encType",
-    "formAction",
     "formEncType",
     "formMethod",
     "formNoValidate",
@@ -132,10 +131,10 @@
     "popover",
     "enterKeyHint",
     "part",
-    "exportParts",
+    "exportparts",
     "translate",
-    "virtualKeyboardPolicy",
-    "writingSuggestions",
+    "virtualkeyboardpolicy",
+    "writingsuggestions",
     "onAuxClick",
     "onBeforeInput",
     "onBeforeToggle",
@@ -340,6 +339,7 @@
     "srcSet"
   ],
   "input": [
+    "onInput",
     "accept",
     "alt",
     "autoCapitalize",
@@ -526,6 +526,7 @@
     "width"
   ],
   "textarea": [
+    "onInput",
     "autoCapitalize",
     "autoComplete",
     "autoCorrect",

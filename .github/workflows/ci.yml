@@ -9,6 +9,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        react: ["locked", "19.2.0"]
 
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +26,13 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Install minimum supported React version
+        if: matrix.react != 'locked'
+        run: pnpm add --save-dev --save-exact react@${{ matrix.react }} react-dom@${{ matrix.react }}
+
+      - name: Verify generated bindings
+        run: pnpm run codegen && git diff --exit-code -- src
 
       - name: Build
         run: pnpm run build

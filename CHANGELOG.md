@@ -4,10 +4,10 @@
 
 ### Breaking Changes
 
-- **React 19 required (`react` / `react-dom` `^19.0.0`).**
+- **React 19.2 or later required (`react` / `react-dom` `^19.2.0`).**
 - Removed legacy React 18/pre-18 APIs deleted in React 19 from `React.Basic.DOM`:
   - `render`, `render'`, `hydrate`, `hydrate'`, and `unmount` (use `React.Basic.DOM.Client` instead).
-- Changed `action` (on `<form>`) and `formAction` (on `<button>` / `<input>`) from `String` to `FormAction` (use `formActionUrl` for URL strings, `formAction` for `Effect` actions, or `formActionAff` for async `Aff` actions).
+- Restricted `formAction` to `<button>` and `<input>`. Changed `action` (on `<form>`) and `formAction` (on `<button>` / `<input>`) from `String` to `FormAction` (use `formActionUrl` for URL strings, `formAction` for `Effect` actions, or `formActionAff` for async `Aff` actions).
 - Changed `unselectable` prop type from `Boolean` to `String` (`"on" | "off"`) to match React's DOM expectations.
 - Moved `menuitem` into void elements (removed `menuitem_` and `children` from `Props_menuitem`, matching React 19).
 - Migrated build tooling from Bower / Pulp / Spago 0.20 (`.dhall`) to Spago 1.x (`spago.yaml` + PureScript Registry) and `pnpm`.
@@ -16,16 +16,16 @@
 
 - **`React.Basic.DOM.Form`** (re-exported from `React.Basic.DOM`):
   - `FormAction`, `formActionUrl`, `formAction`, `formActionAff`
-  - `FormStatus`, `unsafeUseFormStatus`
+  - `FormState`, `FormStatus`, `unsafeUseFormStatus`
   - `requestFormReset`
 - **`React.Basic.DOM.Preload`** (re-exported from `React.Basic.DOM`):
   - `prefetchDNS`, `preconnect`, `preconnectWithOptions`, `preload`, `preloadModule`, `preloadModuleWithOptions`, `preinit`, `preinitModule`, `preinitModuleWithOptions`
 - **`React.Basic.DOM.Client`**:
-  - `createRootWithOptions`, `hydrateRootWithOptions`, `ErrorInfo`, `FormState`, `toFormState`
-  - Support for `identifierPrefix`, `formState`, `onUncaughtError`, `onCaughtError`, `onRecoverableError`, and `onDefaultTransitionIndicator`
+  - `createRootWithOptions`, `hydrateRootWithOptions`, `ErrorInfo`, opaque `FormState`
+  - Support for `identifierPrefix`, `formState`, `onUncaughtError`, `onCaughtError`, and `onRecoverableError`
 - **`React.Basic.DOM.Server`**:
   - `renderToStringWithOptions`, `renderToStaticMarkupWithOptions`
-  - Streaming SSR: `renderToReadableStream`, `renderToReadableStreamWithOptions`, `renderToPipeableStream`, `renderToPipeableStreamWithOptions`, `pipe`, `abort`, `AbortSignal`
+  - Streaming SSR with optional `formState`: `renderToReadableStream`, `renderToReadableStreamWithOptions`, `renderToPipeableStream`, `renderToPipeableStreamWithOptions`, `pipe`, `abort`, `AbortSignal`
   - React 19.2+ Partial Pre-rendering / Resumable SSR: `PostponedState`, `resume`, `resumeWithOptions`, `resumeToPipeableStream`, `resumeToPipeableStreamWithOptions`
 - **`React.Basic.DOM.Static`**:
   - `prerender`, `prerenderWithOptions`, `prerenderToNodeStream`, `prerenderToNodeStreamWithOptions`
@@ -40,7 +40,7 @@
   - `InputEvent` / `ToggleEvent` accessors (`inputType`, `oldState`, `newState`)
 - **Generated HTML & Simplified DOM:**
   - Added void elements (`input`, `img`, `br`, `hr`, etc.) to `React.Basic.DOM.Simplified.Generated`.
-  - Added `<search>`, `suppressHydrationWarning`, `inert`, `popover`, `popoverTarget`, `popoverTargetAction`, `enterKeyHint`, `precedence`, `fetchPriority`, `decoding`, `blocking`, `closedby`, `name` on `<details>`, `disabled` on `<menuitem>`, missing `form*` props on `button`/`input`, and `*Capture` event handlers.
+  - Added `<search>`, `suppressHydrationWarning`, `inert`, `popover`, `popoverTarget`, `popoverTargetAction`, `enterKeyHint`, `precedence`, `fetchPriority`, `decoding`, `blocking`, `closedby`, `name` on `<details>`, `disabled` on `<menuitem>`, missing `form*` props on `button`/`input`, and `*Capture` event handlers for HTML and SVG.
 
 ### Changed & Fixed
 

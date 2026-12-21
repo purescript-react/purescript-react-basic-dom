@@ -27,13 +27,13 @@ export function withJSDOM_(fn) {
       Event: globalThis.Event,
       CustomEvent: globalThis.CustomEvent,
       FormData: globalThis.FormData,
-      SubmitEvent: globalThis.SubmitEvent,
+      SubmitEvent: globalThis.SubmitEvent
     };
     globalThis.window = dom.window;
     globalThis.document = dom.window.document;
     Object.defineProperty(globalThis, "navigator", {
       value: dom.window.navigator,
-      configurable: true,
+      configurable: true
     });
     globalThis.HTMLElement = dom.window.HTMLElement;
     globalThis.HTMLFormElement = dom.window.HTMLFormElement;
@@ -58,7 +58,7 @@ export function withJSDOM_(fn) {
           Object.defineProperty(globalThis, k, {
             value: v,
             configurable: true,
-            writable: true,
+            writable: true
           });
         }
       }
@@ -113,7 +113,7 @@ export function collectPipeableStream(createStream) {
         write(chunk, _encoding, callback) {
           result += chunk.toString("utf8");
           callback();
-        },
+        }
       });
       writable.on("finish", () => resolve(result));
       writable.on("error", reject);
@@ -122,7 +122,7 @@ export function collectPipeableStream(createStream) {
           pipeable.pipe(writable);
         },
         onShellError: (err) => reject(err),
-        onError: (err) => reject(err),
+        onError: (err) => reject(err)
       })();
     });
 }
@@ -191,7 +191,7 @@ export function createSuspendedTree() {
     resolve: () => {
       resolved = true;
       resolvePromise();
-    },
+    }
   };
 }
 
@@ -201,7 +201,7 @@ export function mkAbortController() {
     signal: controller.signal,
     abortAfter: (ms) => () => {
       setTimeout(() => controller.abort(), ms);
-    },
+    }
   };
 }
 
@@ -210,3 +210,44 @@ export function mkSyntheticEvent(obj) {
 }
 
 export const nanNumber = NaN;
+
+export function dispatchInput(root) {
+  return () => {
+    root.querySelector("input").dispatchEvent(
+      new window.InputEvent("input", {
+        bubbles: true,
+        inputType: "insertText",
+        data: "a"
+      })
+    );
+  };
+}
+
+export function dispatchPointerCapture(root) {
+  return () => {
+    const circle = root.querySelector("circle");
+    for (const type of ["gotpointercapture", "lostpointercapture"]) {
+      circle.dispatchEvent(new window.Event(type, { bubbles: true }));
+    }
+  };
+}
+
+export function layoutParent({ child, target }) {
+  React.useLayoutEffect(() => {
+    target.dispatchEvent(new window.Event("ping"));
+  });
+  return child;
+}
+
+// Simulate the server action metadata and decoded state supplied by a framework.
+function save(state) {
+  return state;
+}
+save.$$FORM_ACTION = () => ({ name: "save" });
+save.$$IS_SIGNATURE_EQUAL = (id, count) => id === "save" && count === 0;
+export const decodedFormState = ["submitted", "p/form", "save", 0];
+
+export function actionStateView() {
+  const [state] = React.useActionState(save, "initial", "/form");
+  return React.createElement("p", null, state);
+}

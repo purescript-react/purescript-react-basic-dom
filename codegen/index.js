@@ -7,14 +7,21 @@ import {
   voids,
   types,
   typesByElement,
-  reserved,
+  reserved
 } from "./consts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const htmlGenFile = path.resolve(__dirname, "../src/React/Basic/DOM/Generated.purs");
+const htmlGenFile = path.resolve(
+  __dirname,
+  "../src/React/Basic/DOM/Generated.purs"
+);
 const htmlSimplifiedGenFile = path.resolve(
   __dirname,
   "../src/React/Basic/DOM/Simplified/Generated.purs"
+);
+const svgEventsGenFile = path.resolve(
+  __dirname,
+  "../src/React/Basic/DOM/SVGEvents.purs"
 );
 const svgGenFile = path.resolve(__dirname, "../src/React/Basic/DOM/SVG.purs");
 
@@ -103,23 +110,33 @@ const nonCaptureEvents = new Set([
   "onMouseEnter",
   "onMouseLeave",
   "onPointerEnter",
-  "onPointerLeave",
+  "onPointerLeave"
 ]);
 
 const withCaptureEvents = (propList) => {
   const out = [];
   for (const p of propList) {
     out.push(p);
-    if (
-      isEventProp(p) &&
-      !p.endsWith("Capture") &&
-      !nonCaptureEvents.has(p)
-    ) {
+    if (isEventProp(p) && !nonCaptureEvents.has(p)) {
       out.push(`${p}Capture`);
     }
   }
   return out;
 };
+
+// Use the same event names and capture rules for every SVG element.
+// GotPointerCapture and LostPointerCapture are themselves event names.
+const svgEvents = withCaptureEvents(htmlProps["*"].filter(isEventProp)).sort();
+const svgEventsModule = `${warningHeader}
+module React.Basic.DOM.SVGEvents where
+
+import React.Basic.Events (EventHandler)
+
+type SVGEvents specific =
+  ( ${svgEvents.map((name) => `${name} :: EventHandler`).join("\n  , ")}
+  | specific
+  )
+`;
 
 const ignoredSvgPropKeys = new Set([
   "*",
@@ -141,7 +158,7 @@ const ignoredSvgPropKeys = new Set([
   "glyphRef",
   "tref",
   "color-profile",
-  "cursor",
+  "cursor"
 ]);
 
 // SharedSVGProps already defines these, so don't duplicate them in individual SVG element rows
@@ -163,16 +180,7 @@ const sharedSvgPropsSet = new Set([
   "xmlSpace",
   "xmlns",
   "xmlnsXlink",
-  "onBlur",
-  "onClick",
-  "onFocus",
-  "onMouseDown",
-  "onMouseEnter",
-  "onMouseLeave",
-  "onMouseMove",
-  "onMouseOut",
-  "onMouseOver",
-  "onMouseUp",
+  ...svgEvents
 ]);
 
 const camelCaseSvgProps = {};
@@ -215,9 +223,9 @@ const generatePropTypes = (elements, props, sharedPropType, includeCapture) =>
 
       return `
     type Props_${e} =${printRecord(
-        e,
-        collectElementProps(e, props, noChildren, includeCapture)
-      )}
+      e,
+      collectElementProps(e, props, noChildren, includeCapture)
+    )}
 
     ${symbol}
       :: forall attrs attrs_
@@ -225,13 +233,13 @@ const generatePropTypes = (elements, props, sharedPropType, includeCapture) =>
       => Record attrs
       -> JSX
     ${symbol} = element ${symbol}'${
-        noChildren
-          ? ""
-          : `
+      noChildren
+        ? ""
+        : `
 
     ${e}_ :: Array JSX -> JSX
     ${e}_ children = ${symbol} { children }`
-      }
+    }
 
     ${symbol}'
       :: forall attrs attrs_
@@ -259,9 +267,9 @@ const generateSimplifiedPropTypes = (elements, props, sharedPropType) =>
       if (noChildren) {
         return `
     type Props_${e} =${printRecord(
-          e,
-          collectElementProps(e, props, true, true)
-        )}
+      e,
+      collectElementProps(e, props, true, true)
+    )}
 
     ${symbol}
       :: forall attrs attrs_
@@ -288,9 +296,9 @@ const generateSimplifiedPropTypes = (elements, props, sharedPropType) =>
 
       return `
     type Props_${e} =${printRecord(
-        e,
-        collectElementProps(e, props, false, true)
-      )}
+      e,
+      collectElementProps(e, props, false, true)
+    )}
 
     ${symbol}
       :: forall attrsNoChildren attrsWithDuplicate attrs attrs_ jsx
@@ -345,6 +353,9 @@ fs.writeFileSync(
   htmlSimplifiedGenFile,
   simplifiedHtmlHeader + htmlSimplifiedTagTypes
 );
+
+console.log(`Writing "${svgEventsGenFile}" ...`);
+fs.writeFileSync(svgEventsGenFile, svgEventsModule);
 
 console.log(`Writing "${svgGenFile}" ...`);
 fs.writeFileSync(svgGenFile, svgHeader + svgTagTypes);

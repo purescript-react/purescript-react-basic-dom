@@ -3,7 +3,8 @@ module Test.Main where
 import Prelude
 
 import Control.Promise (Promise, fromAff, toAffE)
-import Data.Maybe (Maybe(..))
+import Data.Foldable (all)
+import Data.Maybe (Maybe(..), isNothing)
 import Data.Nullable (toMaybe)
 import Data.String (contains, Pattern(..))
 import Data.Time.Duration (Milliseconds(..))
@@ -12,8 +13,9 @@ import Effect.Aff (Aff, delay)
 import Effect.Class (liftEffect)
 import Effect.Exception (Error)
 import Effect.Ref as Ref
-import Effect.Uncurried (EffectFn1, mkEffectFn1)
+import Effect.Uncurried (EffectFn1, mkEffectFn1, mkEffectFn2)
 import Foreign.Object as Object
+import Prim.Row (class Lacks)
 import React.Basic (JSX, ReactComponent, element)
 import React.Basic.DOM as R
 import React.Basic.DOM.Client as Client
@@ -25,11 +27,13 @@ import React.Basic.DOM.Preload as Preload
 import React.Basic.DOM.Server as Server
 import React.Basic.DOM.Simplified.Generated as S
 import React.Basic.DOM.Static as Static
-import React.Basic.Events (EventFn, SyntheticEvent)
+import React.Basic.DOM.SVG as SVG
+import React.Basic.Events (EventFn, SyntheticEvent, handler, handler_)
 import Test.Spec (describe, it)
 import Test.Spec.Assertions (fail, shouldEqual, shouldSatisfy)
 import Test.Spec.Reporter.Console (consoleReporter)
 import Test.Spec.Runner.Node (runSpecAndExitProcess)
+import Type.Proxy (Proxy(..))
 import Unsafe.Coerce (unsafeCoerce)
 import Web.DOM (Element, Node)
 import Web.DOM.Element (toEventTarget)
@@ -73,6 +77,11 @@ foreign import createSuspendedTree :: Effect { tree :: JSX, resolve :: Effect Un
 foreign import mkAbortController :: Effect { signal :: Server.AbortSignal, abortAfter :: Int -> Effect Unit }
 foreign import mkSyntheticEvent :: forall r. Record r -> SyntheticEvent
 foreign import nanNumber :: Number
+foreign import dispatchInput :: Element -> Effect Unit
+foreign import dispatchPointerCapture :: Element -> Effect Unit
+foreign import layoutParent :: ReactComponent { child :: JSX, target :: Element }
+foreign import decodedFormState :: Client.FormState
+foreign import actionStateView :: ReactComponent {}
 
 readReadableStream :: Server.ReadableStream -> Aff String
 readReadableStream = toAffE <<< readWebStream
@@ -122,6 +131,10 @@ main = runSpecAndExitProcess [ consoleReporter ] do
       html <- readNodeReadableStream res.prelude
       html `shouldEqual` "<article>Static Node</article>"
 
+    it "rejects malformed or unrelated postponed state" do
+      let invalid = [ "bad json", "null", "[]", "{}", """{"resumableState":{}}""" ]
+      invalid `shouldSatisfy` all (isNothing <<< Server.parsePostponedState)
+
     it "supports Partial Pre-rendering and Server.resume / Static.resumeAndPrerender (React 19.2+)" do
       { tree, resolve } <- liftEffect createSuspendedTree
       { signal, abortAfter } <- liftEffect mkAbortController
@@ -170,26 +183,39 @@ main = runSpecAndExitProcess [ consoleReporter ] do
           Client.hydrateRoot root (R.div_ [ R.text "Hydrated" ])
         html <- innerHTML root
         R.flushSync $ Client.unmountRoot hydrated
-        root2 <- Client.createRootWithOptions root
-          { identifierPrefix: "ps-"
-          , onDefaultTransitionIndicator: pure (pure unit)
-          }
+        root2 <- Client.createRootWithOptions root { identifierPrefix: "ps-" }
         R.flushSync $ Client.renderRoot root2 (R.p_ [ R.text "WithOptions" ])
         html2 <- innerHTML root
         R.flushSync $ Client.unmountRoot root2
         setInnerHTML root "<span>HydrateOpts</span>"
         root3 <- R.flushSync $ Client.hydrateRootWithOptions root
           (R.span_ [ R.text "HydrateOpts" ])
-          { identifierPrefix: "hy-"
-          , formState: Client.toFormState { ok: true }
-          , onDefaultTransitionIndicator: pure (pure unit)
-          }
+          { identifierPrefix: "hy-" }
         html3 <- innerHTML root
         R.flushSync $ Client.unmountRoot root3
         pure { html, html2, html3 }
       result.html `shouldEqual` "<div>Hydrated</div>"
       result.html2 `shouldEqual` "<p>WithOptions</p>"
       result.html3 `shouldEqual` "<span>HydrateOpts</span>"
+
+    it "hydrates useActionState with the same decoded state used by streaming SSR" do
+      let tree = element actionStateView {}
+      stream <- Server.renderToReadableStreamWithOptions tree { formState: decodedFormState }
+      html <- readReadableStream stream
+      html `shouldSatisfy` contains (Pattern "<p>submitted</p>")
+      result <- withJSDOM \{ root } -> do
+        setInnerHTML root html
+        recovered <- Ref.new false
+        hydrated <- R.flushSync $ Client.hydrateRootWithOptions root tree
+          { formState: decodedFormState
+          , onRecoverableError: mkEffectFn2 \_ _ -> Ref.write true recovered
+          }
+        after <- innerHTML root
+        Client.unmountRoot hydrated
+        failed <- Ref.read recovered
+        pure { after, failed }
+      result.after `shouldEqual` html
+      result.failed `shouldEqual` false
 
     it "supports createPortal and createPortalWithKey" do
       portalHtml <- withJSDOM \{ root, portal } -> do
@@ -227,16 +253,24 @@ main = runSpecAndExitProcess [ consoleReporter ] do
 
   describe "React.Basic.DOM.Form (React 19)" do
     it "supports URL form actions via formActionUrl" do
+      -- A wildcard formAction entry would make these constraints fail to compile.
+      let
+        noFormAction :: forall props. Lacks "formAction" props => Proxy props -> Aff Unit
+        noFormAction _ = pure unit
+      noFormAction (Proxy :: Proxy R.Props_div)
+      noFormAction (Proxy :: Proxy S.Props_div)
       let
         html = Server.renderToStaticMarkup $
           R.form
             { action: formActionUrl "/submit"
             , children:
                 [ R.button { formAction: formActionUrl "/alt", type: "submit", children: [ R.text "Go" ] }
+                , S.input { formAction: formActionUrl "/input", type: "submit" }
                 ]
             }
       html `shouldSatisfy` contains (Pattern "action=\"/submit\"")
       html `shouldSatisfy` contains (Pattern "formAction=\"/alt\"")
+      html `shouldSatisfy` contains (Pattern "formAction=\"/input\"")
 
     it "supports unsafeUseFormStatus and requestFormReset" do
       res <- withJSDOMAff \{ root } -> do
@@ -342,6 +376,26 @@ main = runSpecAndExitProcess [ consoleReporter ] do
       res.afterFirst `shouldEqual` 1
       res.afterUnmount `shouldEqual` 1
 
+    it "updates global listeners before the parent layout effect runs" do
+      history <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        calls <- Ref.new []
+        let
+          listener name = globalEvent (toEventTarget root)
+            { eventType: EventType "ping"
+            , options: defaultOptions
+            , handler: \_ -> Ref.modify_ (_ <> [ name ]) calls
+            }
+            mempty
+          commit child = R.flushSync $ Client.renderRoot reactRoot $
+            element layoutParent { child, target: root }
+        commit (listener "mounted")
+        commit (listener "updated")
+        commit mempty
+        Client.unmountRoot reactRoot
+        Ref.read calls
+      history `shouldEqual` [ "mounted", "updated" ]
+
   describe "React.Basic.DOM.Preload (React 19)" do
     it "exposes resource preloading APIs cleanly" do
       withJSDOM \_ -> do
@@ -378,6 +432,34 @@ main = runSpecAndExitProcess [ consoleReporter ] do
       html `shouldSatisfy` contains (Pattern "name=\"faq\"")
       html `shouldSatisfy` contains (Pattern "closedby=\"any\"")
 
+    it "renders lowercase custom HTML attributes" do
+      let html = Server.renderToStaticMarkup $ R.div
+            { exportparts: "label", virtualkeyboardpolicy: "manual", writingsuggestions: "false" }
+      html `shouldSatisfy` contains (Pattern "exportparts=\"label\"")
+      html `shouldSatisfy` contains (Pattern "virtualkeyboardpolicy=\"manual\"")
+      html `shouldSatisfy` contains (Pattern "writingsuggestions=\"false\"")
+
+    it "captures pointer capture events on HTML, Simplified and SVG elements" do
+      history <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        calls <- Ref.new []
+        let record label = handler_ $ Ref.modify_ (_ <> [ label ]) calls
+        R.flushSync $ Client.renderRoot reactRoot $ R.div
+          { onGotPointerCaptureCapture: record "html"
+          , children:
+              [ S.div { onLostPointerCaptureCapture: record "simplified" } $
+                  SVG.svg
+                    { onGotPointerCaptureCapture: record "svg got"
+                    , onLostPointerCaptureCapture: record "svg lost"
+                    , children: [ SVG.circle {} ]
+                    }
+              ]
+          }
+        dispatchPointerCapture root
+        Client.unmountRoot reactRoot
+        Ref.read calls
+      history `shouldEqual` [ "html", "svg got", "simplified", "svg lost" ]
+
     it "supports void elements in React.Basic.DOM.Simplified.Generated" do
       let
         html = Server.renderToStaticMarkup $
@@ -392,6 +474,17 @@ main = runSpecAndExitProcess [ consoleReporter ] do
         (Pattern "<div><p>Hello</p><br/><hr/><input type=\"number\" name=\"qty\"/><img src=\"/pic.png\" alt=\"pic\"/></div>")
 
   describe "React.Basic.DOM.Events" do
+    it "reads inputType from the native input event through React" do
+      result <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        received <- Ref.new Nothing
+        R.flushSync $ Client.renderRoot reactRoot $ R.input
+          { onInput: handler Events.inputType (flip Ref.write received) }
+        dispatchInput root
+        Client.unmountRoot reactRoot
+        Ref.read received
+      result `shouldEqual` Just "insertText"
+
     it "extracts targetValueAsNumber, PointerEvent, WheelEvent, and ToggleEvent fields" do
       let
         runFn :: forall a. EventFn SyntheticEvent a -> SyntheticEvent -> a
@@ -407,7 +500,6 @@ main = runSpecAndExitProcess [ consoleReporter ] do
           , pageY: 240.0
           , deltaY: -10.0
           , deltaMode: 0
-          , inputType: "insertText"
           , oldState: "closed"
           , newState: "open"
           }
@@ -420,6 +512,5 @@ main = runSpecAndExitProcess [ consoleReporter ] do
       runFn Events.pageX ptrEv `shouldEqual` Just 120.0
       runFn Events.deltaY ptrEv `shouldEqual` Just (-10.0)
       runFn Events.deltaMode ptrEv `shouldEqual` Just 0
-      runFn Events.inputType ptrEv `shouldEqual` Just "insertText"
       runFn Events.oldState ptrEv `shouldEqual` Just "closed"
       runFn Events.newState ptrEv `shouldEqual` Just "open"

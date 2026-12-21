@@ -1,20 +1,21 @@
 import * as ReactDOM from "react-dom";
 
+// React warns when given an empty options object for preconnect.
+const withOptionalOptions = (hint) => (href, options) => () => {
+  if (Object.keys(options).length === 0) {
+    hint(href);
+  } else {
+    hint(href, options);
+  }
+};
+
 export function prefetchDNS(href) {
   return () => {
     ReactDOM.prefetchDNS(href);
   };
 }
 
-export function preconnect_(href, options) {
-  return () => {
-    if (options && Object.keys(options).length > 0) {
-      ReactDOM.preconnect(href, options);
-    } else {
-      ReactDOM.preconnect(href);
-    }
-  };
-}
+export const preconnect_ = withOptionalOptions(ReactDOM.preconnect);
 
 export function preload_(href, options) {
   return () => {
@@ -22,15 +23,7 @@ export function preload_(href, options) {
   };
 }
 
-export function preloadModule_(href, options) {
-  return () => {
-    if (options && Object.keys(options).length > 0) {
-      ReactDOM.preloadModule(href, options);
-    } else {
-      ReactDOM.preloadModule(href);
-    }
-  };
-}
+export const preloadModule_ = withOptionalOptions(ReactDOM.preloadModule);
 
 export function preinit_(href, options) {
   return () => {
@@ -38,12 +31,4 @@ export function preinit_(href, options) {
   };
 }
 
-export function preinitModule_(href, options) {
-  return () => {
-    if (options && Object.keys(options).length > 0) {
-      ReactDOM.preinitModule(href, options);
-    } else {
-      ReactDOM.preinitModule(href);
-    }
-  };
-}
+export const preinitModule_ = withOptionalOptions(ReactDOM.preinitModule);

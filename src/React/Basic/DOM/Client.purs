@@ -1,8 +1,7 @@
 module React.Basic.DOM.Client
   ( ReactRoot
   , ErrorInfo
-  , FormState
-  , toFormState
+  , module Form
   , CreateRootOptions
   , HydrateRootOptions
   , createRoot
@@ -22,7 +21,7 @@ import Effect.Exception (Error)
 import Effect.Uncurried (EffectFn2)
 import Prim.Row (class Union)
 import React.Basic (JSX)
-import Unsafe.Coerce (unsafeCoerce)
+import React.Basic.DOM.Form (FormState) as Form
 import Web.DOM (Element)
 
 foreign import data ReactRoot :: Type
@@ -32,31 +31,21 @@ type ErrorInfo =
   { componentStack :: Nullable String
   }
 
--- | Opaque server action form state passed to `hydrateRootWithOptions` for
--- | progressive enhancement with React 19 Server Actions.
-foreign import data FormState :: Type
-
--- | Wrap any JS-serializable server action state value as a `FormState`.
-toFormState :: forall a. a -> FormState
-toFormState = unsafeCoerce
-
 -- | Options accepted by `ReactDOMClient.createRoot` in React 19.
 type CreateRootOptions =
   ( identifierPrefix :: String
   , onUncaughtError :: EffectFn2 Error ErrorInfo Unit
   , onCaughtError :: EffectFn2 Error ErrorInfo Unit
   , onRecoverableError :: EffectFn2 Error ErrorInfo Unit
-  , onDefaultTransitionIndicator :: Effect (Effect Unit)
   )
 
 -- | Options accepted by `ReactDOMClient.hydrateRoot` in React 19.
 type HydrateRootOptions =
   ( identifierPrefix :: String
-  , formState :: FormState
+  , formState :: Form.FormState
   , onUncaughtError :: EffectFn2 Error ErrorInfo Unit
   , onCaughtError :: EffectFn2 Error ErrorInfo Unit
   , onRecoverableError :: EffectFn2 Error ErrorInfo Unit
-  , onDefaultTransitionIndicator :: Effect (Effect Unit)
   )
 
 -- | Create a React root for the supplied container and return the root.
@@ -64,8 +53,7 @@ type HydrateRootOptions =
 foreign import createRoot :: Element -> Effect ReactRoot
 
 -- | Like `createRoot`, accepting React 19 root options (`identifierPrefix`,
--- | `onUncaughtError`, `onCaughtError`, `onRecoverableError`,
--- | `onDefaultTransitionIndicator`).
+-- | `onUncaughtError`, `onCaughtError`, `onRecoverableError`).
 createRootWithOptions
   :: forall opts opts_
    . Union opts opts_ CreateRootOptions
@@ -82,8 +70,8 @@ foreign import createRootWithOptions_ :: forall opts. Fn2 Element (Record opts) 
 foreign import hydrateRoot :: Element -> JSX -> Effect ReactRoot
 
 -- | Like `hydrateRoot`, accepting React 19 root options (`identifierPrefix`,
--- | `formState`, `onUncaughtError`, `onCaughtError`, `onRecoverableError`,
--- | `onDefaultTransitionIndicator`).
+-- | `formState`, `onUncaughtError`, `onCaughtError`, `onRecoverableError`).
+-- | Only supply `formState` when the same state was used to stream the HTML.
 hydrateRootWithOptions
   :: forall opts opts_
    . Union opts opts_ HydrateRootOptions

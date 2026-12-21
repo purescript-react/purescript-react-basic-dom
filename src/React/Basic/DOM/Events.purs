@@ -266,7 +266,7 @@ deltaMode = unsafeEventFn \e -> toMaybe (unsafeCoerce e).deltaMode
 
 -- | Input & Toggle event fields
 inputType :: EventFn SyntheticEvent (Maybe String)
-inputType = unsafeEventFn \e -> toMaybe (unsafeCoerce e).inputType
+inputType = nativeEvent >>> unsafeEventFn \e -> toMaybe (unsafeCoerce e).inputType
 
 oldState :: EventFn SyntheticEvent (Maybe String)
 oldState = unsafeEventFn \e -> toMaybe (unsafeCoerce e).oldState

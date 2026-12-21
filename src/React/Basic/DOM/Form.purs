@@ -5,6 +5,7 @@ module React.Basic.DOM.Form
   , formAction
   , formActionAff
   , FormStatus
+  , FormState
   , unsafeUseFormStatus
   , requestFormReset
   , module Web.XHR.FormData
@@ -44,6 +45,11 @@ formActionAff :: (FormData -> Aff Unit) -> FormAction
 formActionAff fn = formActionPromise_ (fromAff <<< fn)
 
 foreign import formActionPromise_ :: (FormData -> Effect (Promise Unit)) -> FormAction
+
+-- | Opaque state from React's server action decoder. Obtain this value from
+-- | your server integration via FFI. Pass the same state to streaming SSR and
+-- | hydration so React can match the action state markers in the HTML.
+foreign import data FormState :: Type
 
 -- | Status returned by React 19's `ReactDOM.useFormStatus`.
 type FormStatus =

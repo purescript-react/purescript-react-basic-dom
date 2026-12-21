@@ -49,8 +49,7 @@ type Props_a =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -132,6 +131,7 @@ type Props_a =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -141,6 +141,7 @@ type Props_a =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -226,10 +227,10 @@ type Props_a =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 a
@@ -288,8 +289,7 @@ type Props_abbr =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -369,6 +369,7 @@ type Props_abbr =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -378,6 +379,7 @@ type Props_abbr =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -459,10 +461,10 @@ type Props_abbr =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 abbr
@@ -521,8 +523,7 @@ type Props_address =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -602,6 +603,7 @@ type Props_address =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -611,6 +613,7 @@ type Props_address =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -692,10 +695,10 @@ type Props_address =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 address
@@ -756,8 +759,7 @@ type Props_area =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -838,6 +840,7 @@ type Props_area =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -847,6 +850,7 @@ type Props_area =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -932,10 +936,10 @@ type Props_area =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 area
@@ -987,8 +991,7 @@ type Props_article =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1068,6 +1071,7 @@ type Props_article =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -1077,6 +1081,7 @@ type Props_article =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -1158,10 +1163,10 @@ type Props_article =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 article
@@ -1220,8 +1225,7 @@ type Props_aside =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1301,6 +1305,7 @@ type Props_aside =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -1310,6 +1315,7 @@ type Props_aside =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -1391,10 +1397,10 @@ type Props_aside =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 aside
@@ -1455,8 +1461,7 @@ type Props_audio =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1554,6 +1559,7 @@ type Props_audio =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -1569,6 +1575,7 @@ type Props_audio =
   , onLoadedMetadata :: EventHandler
   , onLoadedMetadataCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -1676,10 +1683,10 @@ type Props_audio =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 audio
@@ -1738,8 +1745,7 @@ type Props_b =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -1819,6 +1825,7 @@ type Props_b =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -1828,6 +1835,7 @@ type Props_b =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -1909,10 +1917,10 @@ type Props_b =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 b
@@ -1970,8 +1978,7 @@ type Props_base =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2052,6 +2059,7 @@ type Props_base =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -2061,6 +2069,7 @@ type Props_base =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -2143,10 +2152,10 @@ type Props_base =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 base
@@ -2198,8 +2207,7 @@ type Props_bdi =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2279,6 +2287,7 @@ type Props_bdi =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -2288,6 +2297,7 @@ type Props_bdi =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -2369,10 +2379,10 @@ type Props_bdi =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 bdi
@@ -2431,8 +2441,7 @@ type Props_bdo =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2512,6 +2521,7 @@ type Props_bdo =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -2521,6 +2531,7 @@ type Props_bdo =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -2602,10 +2613,10 @@ type Props_bdo =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 bdo
@@ -2665,8 +2676,7 @@ type Props_blockquote =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2746,6 +2756,7 @@ type Props_blockquote =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -2755,6 +2766,7 @@ type Props_blockquote =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -2836,10 +2848,10 @@ type Props_blockquote =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 blockquote
@@ -2898,8 +2910,7 @@ type Props_body =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -2979,6 +2990,7 @@ type Props_body =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -2988,6 +3000,7 @@ type Props_body =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -3069,10 +3082,10 @@ type Props_body =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 body
@@ -3130,8 +3143,7 @@ type Props_br =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3211,6 +3223,7 @@ type Props_br =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -3220,6 +3233,7 @@ type Props_br =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -3301,10 +3315,10 @@ type Props_br =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 br
@@ -3357,7 +3371,7 @@ type Props_button =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
   , formAction :: FormAction
   , formEncType :: String
@@ -3440,6 +3454,7 @@ type Props_button =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -3449,6 +3464,7 @@ type Props_button =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -3534,10 +3550,10 @@ type Props_button =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 button
@@ -3596,8 +3612,7 @@ type Props_canvas =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3678,6 +3693,7 @@ type Props_canvas =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -3687,6 +3703,7 @@ type Props_canvas =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -3768,11 +3785,11 @@ type Props_canvas =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 canvas
@@ -3831,8 +3848,7 @@ type Props_caption =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -3912,6 +3928,7 @@ type Props_caption =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -3921,6 +3938,7 @@ type Props_caption =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -4002,10 +4020,10 @@ type Props_caption =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 caption
@@ -4064,8 +4082,7 @@ type Props_cite =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4145,6 +4162,7 @@ type Props_cite =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -4154,6 +4172,7 @@ type Props_cite =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -4235,10 +4254,10 @@ type Props_cite =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 cite
@@ -4297,8 +4316,7 @@ type Props_code =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4378,6 +4396,7 @@ type Props_code =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -4387,6 +4406,7 @@ type Props_code =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -4468,10 +4488,10 @@ type Props_code =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 code
@@ -4529,8 +4549,7 @@ type Props_col =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4610,6 +4629,7 @@ type Props_col =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -4619,6 +4639,7 @@ type Props_col =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -4701,11 +4722,11 @@ type Props_col =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 col
@@ -4757,8 +4778,7 @@ type Props_colgroup =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -4838,6 +4858,7 @@ type Props_colgroup =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -4847,6 +4868,7 @@ type Props_colgroup =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -4929,11 +4951,11 @@ type Props_colgroup =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 colgroup
@@ -4992,8 +5014,7 @@ type Props_data =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5073,6 +5094,7 @@ type Props_data =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -5082,6 +5104,7 @@ type Props_data =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -5164,10 +5187,10 @@ type Props_data =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 data'
@@ -5226,8 +5249,7 @@ type Props_datalist =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5307,6 +5329,7 @@ type Props_datalist =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -5316,6 +5339,7 @@ type Props_datalist =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -5397,10 +5421,10 @@ type Props_datalist =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 datalist
@@ -5459,8 +5483,7 @@ type Props_dd =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5540,6 +5563,7 @@ type Props_dd =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -5549,6 +5573,7 @@ type Props_dd =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -5630,10 +5655,10 @@ type Props_dd =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 dd
@@ -5693,8 +5718,7 @@ type Props_del =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -5774,6 +5798,7 @@ type Props_del =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -5783,6 +5808,7 @@ type Props_del =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -5864,10 +5890,10 @@ type Props_del =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 del
@@ -5926,8 +5952,7 @@ type Props_details =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6008,6 +6033,7 @@ type Props_details =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -6017,6 +6043,7 @@ type Props_details =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -6099,10 +6126,10 @@ type Props_details =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 details
@@ -6161,8 +6188,7 @@ type Props_dfn =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6242,6 +6268,7 @@ type Props_dfn =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -6251,6 +6278,7 @@ type Props_dfn =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -6332,10 +6360,10 @@ type Props_dfn =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 dfn
@@ -6395,8 +6423,7 @@ type Props_dialog =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6480,6 +6507,7 @@ type Props_dialog =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -6489,6 +6517,7 @@ type Props_dialog =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -6571,10 +6600,10 @@ type Props_dialog =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 dialog
@@ -6633,8 +6662,7 @@ type Props_div =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6714,6 +6742,7 @@ type Props_div =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -6723,6 +6752,7 @@ type Props_div =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -6804,10 +6834,10 @@ type Props_div =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 div
@@ -6866,8 +6896,7 @@ type Props_dl =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -6947,6 +6976,7 @@ type Props_dl =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -6956,6 +6986,7 @@ type Props_dl =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -7037,10 +7068,10 @@ type Props_dl =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 dl
@@ -7099,8 +7130,7 @@ type Props_dt =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7180,6 +7210,7 @@ type Props_dt =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -7189,6 +7220,7 @@ type Props_dt =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -7270,10 +7302,10 @@ type Props_dt =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 dt
@@ -7332,8 +7364,7 @@ type Props_em =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7413,6 +7444,7 @@ type Props_em =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -7422,6 +7454,7 @@ type Props_em =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -7503,10 +7536,10 @@ type Props_em =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 em
@@ -7564,8 +7597,7 @@ type Props_embed =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7646,6 +7678,7 @@ type Props_embed =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -7655,6 +7688,7 @@ type Props_embed =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -7738,11 +7772,11 @@ type Props_embed =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 embed
@@ -7795,9 +7829,8 @@ type Props_fieldset =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -7878,6 +7911,7 @@ type Props_fieldset =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -7887,6 +7921,7 @@ type Props_fieldset =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -7968,10 +8003,10 @@ type Props_fieldset =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 fieldset
@@ -8030,8 +8065,7 @@ type Props_figcaption =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8111,6 +8145,7 @@ type Props_figcaption =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -8120,6 +8155,7 @@ type Props_figcaption =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -8201,10 +8237,10 @@ type Props_figcaption =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 figcaption
@@ -8263,8 +8299,7 @@ type Props_figure =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8344,6 +8379,7 @@ type Props_figure =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -8353,6 +8389,7 @@ type Props_figure =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -8434,10 +8471,10 @@ type Props_figure =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 figure
@@ -8496,8 +8533,7 @@ type Props_footer =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8577,6 +8613,7 @@ type Props_footer =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -8586,6 +8623,7 @@ type Props_footer =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -8667,10 +8705,10 @@ type Props_footer =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 footer
@@ -8732,8 +8770,7 @@ type Props_form =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -8817,6 +8854,7 @@ type Props_form =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInput :: EventHandler
   , onInputCapture :: EventHandler
   , onInvalid :: EventHandler
@@ -8828,6 +8866,7 @@ type Props_form =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -8910,10 +8949,10 @@ type Props_form =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 form
@@ -8972,8 +9011,7 @@ type Props_h1 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9053,6 +9091,7 @@ type Props_h1 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -9062,6 +9101,7 @@ type Props_h1 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -9143,10 +9183,10 @@ type Props_h1 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h1
@@ -9205,8 +9245,7 @@ type Props_h2 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9286,6 +9325,7 @@ type Props_h2 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -9295,6 +9335,7 @@ type Props_h2 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -9376,10 +9417,10 @@ type Props_h2 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h2
@@ -9438,8 +9479,7 @@ type Props_h3 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9519,6 +9559,7 @@ type Props_h3 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -9528,6 +9569,7 @@ type Props_h3 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -9609,10 +9651,10 @@ type Props_h3 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h3
@@ -9671,8 +9713,7 @@ type Props_h4 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9752,6 +9793,7 @@ type Props_h4 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -9761,6 +9803,7 @@ type Props_h4 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -9842,10 +9885,10 @@ type Props_h4 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h4
@@ -9904,8 +9947,7 @@ type Props_h5 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -9985,6 +10027,7 @@ type Props_h5 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -9994,6 +10037,7 @@ type Props_h5 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -10075,10 +10119,10 @@ type Props_h5 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h5
@@ -10137,8 +10181,7 @@ type Props_h6 =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10218,6 +10261,7 @@ type Props_h6 =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -10227,6 +10271,7 @@ type Props_h6 =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -10308,10 +10353,10 @@ type Props_h6 =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 h6
@@ -10370,8 +10415,7 @@ type Props_head =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10451,6 +10495,7 @@ type Props_head =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -10460,6 +10505,7 @@ type Props_head =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -10542,10 +10588,10 @@ type Props_head =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 head
@@ -10604,8 +10650,7 @@ type Props_header =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10685,6 +10730,7 @@ type Props_header =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -10694,6 +10740,7 @@ type Props_header =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -10775,10 +10822,10 @@ type Props_header =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 header
@@ -10837,8 +10884,7 @@ type Props_hgroup =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -10918,6 +10964,7 @@ type Props_hgroup =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -10927,6 +10974,7 @@ type Props_hgroup =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -11008,10 +11056,10 @@ type Props_hgroup =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 hgroup
@@ -11069,8 +11117,7 @@ type Props_hr =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11150,6 +11197,7 @@ type Props_hr =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -11159,6 +11207,7 @@ type Props_hr =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -11241,11 +11290,11 @@ type Props_hr =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 hr
@@ -11297,8 +11346,7 @@ type Props_html =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11379,6 +11427,7 @@ type Props_html =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -11388,6 +11437,7 @@ type Props_html =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -11469,10 +11519,10 @@ type Props_html =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 html
@@ -11531,8 +11581,7 @@ type Props_i =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11612,6 +11661,7 @@ type Props_i =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -11621,6 +11671,7 @@ type Props_i =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -11702,10 +11753,10 @@ type Props_i =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 i
@@ -11766,8 +11817,7 @@ type Props_iframe =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -11850,6 +11900,7 @@ type Props_iframe =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -11861,6 +11912,7 @@ type Props_iframe =
   , onLoad :: EventHandler
   , onLoadCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -11946,11 +11998,11 @@ type Props_iframe =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 iframe
@@ -12010,9 +12062,8 @@ type Props_img =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , fetchPriority :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12097,6 +12148,7 @@ type Props_img =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -12108,6 +12160,7 @@ type Props_img =
   , onLoad :: EventHandler
   , onLoadCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -12192,11 +12245,11 @@ type Props_img =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 img
@@ -12257,7 +12310,7 @@ type Props_input =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
   , formAction :: FormAction
   , formEncType :: String
@@ -12347,6 +12400,9 @@ type Props_input =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
+  , onInput :: EventHandler
+  , onInputCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -12356,6 +12412,7 @@ type Props_input =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -12448,11 +12505,11 @@ type Props_input =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 input
@@ -12505,8 +12562,7 @@ type Props_ins =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12586,6 +12642,7 @@ type Props_ins =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -12595,6 +12652,7 @@ type Props_ins =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -12676,10 +12734,10 @@ type Props_ins =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 ins
@@ -12738,8 +12796,7 @@ type Props_kbd =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -12819,6 +12876,7 @@ type Props_kbd =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -12828,6 +12886,7 @@ type Props_kbd =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -12909,10 +12968,10 @@ type Props_kbd =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 kbd
@@ -12973,9 +13032,8 @@ type Props_keygen =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13056,6 +13114,7 @@ type Props_keygen =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -13065,6 +13124,7 @@ type Props_keygen =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -13146,10 +13206,10 @@ type Props_keygen =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 keygen
@@ -13208,9 +13268,8 @@ type Props_label =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13290,6 +13349,7 @@ type Props_label =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -13299,6 +13359,7 @@ type Props_label =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -13380,10 +13441,10 @@ type Props_label =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 label
@@ -13442,8 +13503,7 @@ type Props_legend =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13523,6 +13583,7 @@ type Props_legend =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -13532,6 +13593,7 @@ type Props_legend =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -13613,10 +13675,10 @@ type Props_legend =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 legend
@@ -13675,8 +13737,7 @@ type Props_li =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -13756,6 +13817,7 @@ type Props_li =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -13765,6 +13827,7 @@ type Props_li =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -13848,10 +13911,10 @@ type Props_li =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 li
@@ -13913,9 +13976,8 @@ type Props_link =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , fetchPriority :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14001,6 +14063,7 @@ type Props_link =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -14010,6 +14073,7 @@ type Props_link =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -14098,10 +14162,10 @@ type Props_link =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 link
@@ -14153,8 +14217,7 @@ type Props_main =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14234,6 +14297,7 @@ type Props_main =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -14243,6 +14307,7 @@ type Props_main =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -14324,10 +14389,10 @@ type Props_main =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 main
@@ -14386,8 +14451,7 @@ type Props_map =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14468,6 +14532,7 @@ type Props_map =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -14477,6 +14542,7 @@ type Props_map =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -14558,10 +14624,10 @@ type Props_map =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 map
@@ -14620,8 +14686,7 @@ type Props_mark =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14701,6 +14766,7 @@ type Props_mark =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -14710,6 +14776,7 @@ type Props_mark =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -14791,10 +14858,10 @@ type Props_mark =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 mark
@@ -14853,8 +14920,7 @@ type Props_math =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -14934,6 +15000,7 @@ type Props_math =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -14943,6 +15010,7 @@ type Props_math =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -15024,10 +15092,10 @@ type Props_math =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 math
@@ -15086,8 +15154,7 @@ type Props_menu =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15167,6 +15234,7 @@ type Props_menu =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -15176,6 +15244,7 @@ type Props_menu =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -15257,10 +15326,10 @@ type Props_menu =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 menu
@@ -15319,8 +15388,7 @@ type Props_menuitem =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15400,6 +15468,7 @@ type Props_menuitem =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -15409,6 +15478,7 @@ type Props_menuitem =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -15490,10 +15560,10 @@ type Props_menuitem =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 menuitem
@@ -15545,8 +15615,7 @@ type Props_meta =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15627,6 +15696,7 @@ type Props_meta =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -15636,6 +15706,7 @@ type Props_meta =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -15717,10 +15788,10 @@ type Props_meta =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 meta
@@ -15772,8 +15843,7 @@ type Props_meter =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -15857,6 +15927,7 @@ type Props_meter =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -15866,6 +15937,7 @@ type Props_meter =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -15949,10 +16021,10 @@ type Props_meter =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 meter
@@ -16011,8 +16083,7 @@ type Props_nav =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16092,6 +16163,7 @@ type Props_nav =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -16101,6 +16173,7 @@ type Props_nav =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -16182,10 +16255,10 @@ type Props_nav =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 nav
@@ -16244,8 +16317,7 @@ type Props_noscript =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16325,6 +16397,7 @@ type Props_noscript =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -16334,6 +16407,7 @@ type Props_noscript =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -16415,10 +16489,10 @@ type Props_noscript =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 noscript
@@ -16478,9 +16552,8 @@ type Props_object =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16562,6 +16635,7 @@ type Props_object =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -16571,6 +16645,7 @@ type Props_object =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -16653,11 +16728,11 @@ type Props_object =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 object
@@ -16716,8 +16791,7 @@ type Props_ol =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -16797,6 +16871,7 @@ type Props_ol =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -16806,6 +16881,7 @@ type Props_ol =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -16890,10 +16966,10 @@ type Props_ol =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 ol
@@ -16953,8 +17029,7 @@ type Props_optgroup =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -17035,6 +17110,7 @@ type Props_optgroup =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -17044,6 +17120,7 @@ type Props_optgroup =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -17125,10 +17202,10 @@ type Props_optgroup =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 optgroup
@@ -17188,8 +17265,7 @@ type Props_option =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -17270,6 +17346,7 @@ type Props_option =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -17279,6 +17356,7 @@ type Props_option =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -17362,10 +17440,10 @@ type Props_option =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 option
@@ -17424,9 +17502,8 @@ type Props_output =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -17507,6 +17584,7 @@ type Props_output =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -17516,6 +17594,7 @@ type Props_output =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -17597,10 +17676,10 @@ type Props_output =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 output
@@ -17659,8 +17738,7 @@ type Props_p =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -17740,6 +17818,7 @@ type Props_p =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -17749,6 +17828,7 @@ type Props_p =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -17830,10 +17910,10 @@ type Props_p =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 p
@@ -17891,8 +17971,7 @@ type Props_param =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -17973,6 +18052,7 @@ type Props_param =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -17982,6 +18062,7 @@ type Props_param =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -18065,10 +18146,10 @@ type Props_param =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 param
@@ -18120,8 +18201,7 @@ type Props_picture =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -18201,6 +18281,7 @@ type Props_picture =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -18210,6 +18291,7 @@ type Props_picture =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -18291,10 +18373,10 @@ type Props_picture =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 picture
@@ -18353,8 +18435,7 @@ type Props_pre =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -18434,6 +18515,7 @@ type Props_pre =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -18443,6 +18525,7 @@ type Props_pre =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -18524,11 +18607,11 @@ type Props_pre =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 pre
@@ -18587,8 +18670,7 @@ type Props_progress =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -18669,6 +18751,7 @@ type Props_progress =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -18678,6 +18761,7 @@ type Props_progress =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -18760,10 +18844,10 @@ type Props_progress =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 progress
@@ -18823,8 +18907,7 @@ type Props_q =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -18904,6 +18987,7 @@ type Props_q =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -18913,6 +18997,7 @@ type Props_q =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -18994,10 +19079,10 @@ type Props_q =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 q
@@ -19056,8 +19141,7 @@ type Props_rb =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -19137,6 +19221,7 @@ type Props_rb =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -19146,6 +19231,7 @@ type Props_rb =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -19227,10 +19313,10 @@ type Props_rb =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 rb
@@ -19289,8 +19375,7 @@ type Props_rp =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -19370,6 +19455,7 @@ type Props_rp =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -19379,6 +19465,7 @@ type Props_rp =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -19460,10 +19547,10 @@ type Props_rp =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 rp
@@ -19522,8 +19609,7 @@ type Props_rt =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -19603,6 +19689,7 @@ type Props_rt =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -19612,6 +19699,7 @@ type Props_rt =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -19693,10 +19781,10 @@ type Props_rt =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 rt
@@ -19755,8 +19843,7 @@ type Props_rtc =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -19836,6 +19923,7 @@ type Props_rtc =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -19845,6 +19933,7 @@ type Props_rtc =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -19926,10 +20015,10 @@ type Props_rtc =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 rtc
@@ -19988,8 +20077,7 @@ type Props_ruby =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -20069,6 +20157,7 @@ type Props_ruby =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -20078,6 +20167,7 @@ type Props_ruby =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -20159,10 +20249,10 @@ type Props_ruby =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 ruby
@@ -20221,8 +20311,7 @@ type Props_s =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -20302,6 +20391,7 @@ type Props_s =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -20311,6 +20401,7 @@ type Props_s =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -20392,10 +20483,10 @@ type Props_s =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 s
@@ -20454,8 +20545,7 @@ type Props_samp =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -20535,6 +20625,7 @@ type Props_samp =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -20544,6 +20635,7 @@ type Props_samp =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -20625,10 +20717,10 @@ type Props_samp =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 samp
@@ -20690,9 +20782,8 @@ type Props_script =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , fetchPriority :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -20775,6 +20866,7 @@ type Props_script =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -20784,6 +20876,7 @@ type Props_script =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -20868,10 +20961,10 @@ type Props_script =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 script
@@ -20930,8 +21023,7 @@ type Props_search =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -21011,6 +21103,7 @@ type Props_search =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -21020,6 +21113,7 @@ type Props_search =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -21101,10 +21195,10 @@ type Props_search =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 search
@@ -21163,8 +21257,7 @@ type Props_section =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -21244,6 +21337,7 @@ type Props_section =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -21253,6 +21347,7 @@ type Props_section =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -21334,10 +21429,10 @@ type Props_section =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 section
@@ -21399,9 +21494,8 @@ type Props_select =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -21485,6 +21579,7 @@ type Props_select =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -21494,6 +21589,7 @@ type Props_select =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -21578,10 +21674,10 @@ type Props_select =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 select
@@ -21640,8 +21736,7 @@ type Props_slot =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -21722,6 +21817,7 @@ type Props_slot =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -21731,6 +21827,7 @@ type Props_slot =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -21812,10 +21909,10 @@ type Props_slot =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 slot
@@ -21874,8 +21971,7 @@ type Props_small =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -21955,6 +22051,7 @@ type Props_small =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -21964,6 +22061,7 @@ type Props_small =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -22045,10 +22143,10 @@ type Props_small =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 small
@@ -22106,8 +22204,7 @@ type Props_source =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -22188,6 +22285,7 @@ type Props_source =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -22197,6 +22295,7 @@ type Props_source =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -22281,10 +22380,10 @@ type Props_source =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 source
@@ -22336,8 +22435,7 @@ type Props_span =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -22417,6 +22515,7 @@ type Props_span =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -22426,6 +22525,7 @@ type Props_span =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -22507,10 +22607,10 @@ type Props_span =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 span
@@ -22569,8 +22669,7 @@ type Props_strong =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -22650,6 +22749,7 @@ type Props_strong =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -22659,6 +22759,7 @@ type Props_strong =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -22740,10 +22841,10 @@ type Props_strong =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 strong
@@ -22803,8 +22904,7 @@ type Props_style =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -22887,6 +22987,7 @@ type Props_style =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -22896,6 +22997,7 @@ type Props_style =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -22979,10 +23081,10 @@ type Props_style =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 style
@@ -23041,8 +23143,7 @@ type Props_sub =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -23122,6 +23223,7 @@ type Props_sub =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -23131,6 +23233,7 @@ type Props_sub =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -23212,10 +23315,10 @@ type Props_sub =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 sub
@@ -23274,8 +23377,7 @@ type Props_summary =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -23355,6 +23457,7 @@ type Props_summary =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -23364,6 +23467,7 @@ type Props_summary =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -23445,10 +23549,10 @@ type Props_summary =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 summary
@@ -23507,8 +23611,7 @@ type Props_sup =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -23588,6 +23691,7 @@ type Props_sup =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -23597,6 +23701,7 @@ type Props_sup =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -23678,10 +23783,10 @@ type Props_sup =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 sup
@@ -23740,8 +23845,7 @@ type Props_table =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -23821,6 +23925,7 @@ type Props_table =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -23830,6 +23935,7 @@ type Props_table =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -23912,11 +24018,11 @@ type Props_table =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 table
@@ -23975,8 +24081,7 @@ type Props_tbody =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -24056,6 +24161,7 @@ type Props_tbody =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -24065,6 +24171,7 @@ type Props_tbody =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -24146,10 +24253,10 @@ type Props_tbody =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 tbody
@@ -24208,8 +24315,7 @@ type Props_td =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -24291,6 +24397,7 @@ type Props_td =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -24300,6 +24407,7 @@ type Props_td =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -24382,11 +24490,11 @@ type Props_td =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 td
@@ -24445,8 +24553,7 @@ type Props_template =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -24526,6 +24633,7 @@ type Props_template =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -24535,6 +24643,7 @@ type Props_template =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -24616,10 +24725,10 @@ type Props_template =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 template
@@ -24684,9 +24793,8 @@ type Props_textarea =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
+  , exportparts :: String
   , form :: String
-  , formAction :: FormAction
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -24769,6 +24877,9 @@ type Props_textarea =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
+  , onInput :: EventHandler
+  , onInputCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -24778,6 +24889,7 @@ type Props_textarea =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -24863,11 +24975,11 @@ type Props_textarea =
   , unselectable :: String
   , useMap :: String
   , value :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
   , wrap :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 textarea
@@ -24926,8 +25038,7 @@ type Props_tfoot =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -25007,6 +25118,7 @@ type Props_tfoot =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -25016,6 +25128,7 @@ type Props_tfoot =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -25097,10 +25210,10 @@ type Props_tfoot =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 tfoot
@@ -25159,8 +25272,7 @@ type Props_th =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -25242,6 +25354,7 @@ type Props_th =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -25251,6 +25364,7 @@ type Props_th =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -25333,11 +25447,11 @@ type Props_th =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 th
@@ -25396,8 +25510,7 @@ type Props_thead =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -25477,6 +25590,7 @@ type Props_thead =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -25486,6 +25600,7 @@ type Props_thead =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -25567,10 +25682,10 @@ type Props_thead =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 thead
@@ -25629,8 +25744,7 @@ type Props_time =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -25710,6 +25824,7 @@ type Props_time =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -25719,6 +25834,7 @@ type Props_time =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -25800,10 +25916,10 @@ type Props_time =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 time
@@ -25862,8 +25978,7 @@ type Props_title =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -25943,6 +26058,7 @@ type Props_title =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -25952,6 +26068,7 @@ type Props_title =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -26033,10 +26150,10 @@ type Props_title =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 title
@@ -26095,8 +26212,7 @@ type Props_tr =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -26176,6 +26292,7 @@ type Props_tr =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -26185,6 +26302,7 @@ type Props_tr =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -26266,10 +26384,10 @@ type Props_tr =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 tr
@@ -26328,8 +26446,7 @@ type Props_track =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -26411,6 +26528,7 @@ type Props_track =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -26420,6 +26538,7 @@ type Props_track =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -26502,10 +26621,10 @@ type Props_track =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 track
@@ -26557,8 +26676,7 @@ type Props_u =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -26638,6 +26756,7 @@ type Props_u =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -26647,6 +26766,7 @@ type Props_u =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -26728,10 +26848,10 @@ type Props_u =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 u
@@ -26790,8 +26910,7 @@ type Props_ul =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -26871,6 +26990,7 @@ type Props_ul =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -26880,6 +27000,7 @@ type Props_ul =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -26962,10 +27083,10 @@ type Props_ul =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 ul
@@ -27024,8 +27145,7 @@ type Props_var =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -27105,6 +27225,7 @@ type Props_var =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -27114,6 +27235,7 @@ type Props_var =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -27195,10 +27317,10 @@ type Props_var =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 var
@@ -27260,8 +27382,7 @@ type Props_video =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -27360,6 +27481,7 @@ type Props_video =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -27375,6 +27497,7 @@ type Props_video =
   , onLoadedMetadata :: EventHandler
   , onLoadedMetadataCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -27484,11 +27607,11 @@ type Props_video =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , width :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 video
@@ -27546,8 +27669,7 @@ type Props_wbr =
   , draggable :: Boolean
   , encType :: String
   , enterKeyHint :: String
-  , exportParts :: String
-  , formAction :: FormAction
+  , exportparts :: String
   , formEncType :: String
   , formMethod :: String
   , formNoValidate :: Boolean
@@ -27627,6 +27749,7 @@ type Props_wbr =
   , onFocus :: EventHandler
   , onFocusCapture :: EventHandler
   , onGotPointerCapture :: EventHandler
+  , onGotPointerCaptureCapture :: EventHandler
   , onInvalid :: EventHandler
   , onInvalidCapture :: EventHandler
   , onKeyDown :: EventHandler
@@ -27636,6 +27759,7 @@ type Props_wbr =
   , onKeyUp :: EventHandler
   , onKeyUpCapture :: EventHandler
   , onLostPointerCapture :: EventHandler
+  , onLostPointerCaptureCapture :: EventHandler
   , onMouseDown :: EventHandler
   , onMouseDownCapture :: EventHandler
   , onMouseEnter :: EventHandler
@@ -27717,10 +27841,10 @@ type Props_wbr =
   , typeof :: String
   , unselectable :: String
   , useMap :: String
-  , virtualKeyboardPolicy :: String
+  , virtualkeyboardpolicy :: String
   , vocab :: String
   , wmode :: String
-  , writingSuggestions :: String
+  , writingsuggestions :: String
   )
 
 wbr

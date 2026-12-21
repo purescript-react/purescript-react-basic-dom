@@ -22,7 +22,7 @@ export const voids = [
   "param",
   "source",
   "track",
-  "wbr",
+  "wbr"
 ];
 
 // The types for certain attributes differ according to their containing element.
@@ -31,22 +31,22 @@ export const voids = [
 // For clarity, it is an error for any attribute to be in both `types` and `typesByElement`.
 export const typesByElement = {
   cols: {
-    textarea: "Int",
+    textarea: "Int"
   },
   max: {
     meter: "Number",
-    progress: "Number",
+    progress: "Number"
   },
   min: {
-    meter: "Number",
+    meter: "Number"
   },
   rows: {
-    textarea: "Int",
+    textarea: "Int"
   },
   size: {
     input: "Int",
-    select: "Int",
-  },
+    select: "Int"
+  }
 };
 
 export const types = {
@@ -104,7 +104,7 @@ export const types = {
   suppressContentEditableWarning: "Boolean",
   suppressHydrationWarning: "Boolean",
   tabIndex: "Int",
-  unselectable: "String",
+  unselectable: "String"
 };
 
 export const reserved = [
@@ -120,5 +120,5 @@ export const reserved = [
   "then",
   "else",
   "case",
-  "of",
+  "of"
 ];
