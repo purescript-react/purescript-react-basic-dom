@@ -13,7 +13,7 @@ import Effect.Aff (Aff, delay)
 import Effect.Class (liftEffect)
 import Effect.Exception (Error)
 import Effect.Ref as Ref
-import Effect.Uncurried (EffectFn1, mkEffectFn1, mkEffectFn2)
+import Effect.Uncurried (EffectFn1, mkEffectFn1, mkEffectFn2, runEffectFn1)
 import Foreign.Object as Object
 import Prim.Row (class Lacks)
 import React.Basic (JSX, ReactComponent, element)
@@ -28,7 +28,7 @@ import React.Basic.DOM.Server as Server
 import React.Basic.DOM.Simplified.Generated as S
 import React.Basic.DOM.Static as Static
 import React.Basic.DOM.SVG as SVG
-import React.Basic.Events (EventFn, SyntheticEvent, handler, handler_)
+import React.Basic.Events (EventFn, SyntheticEvent, handler, handler_, syntheticEvent)
 import Test.Spec (describe, it)
 import Test.Spec.Assertions (fail, shouldEqual, shouldSatisfy)
 import Test.Spec.Reporter.Console (consoleReporter)
@@ -76,6 +76,8 @@ foreign import nodeTagName :: Node -> String
 foreign import createSuspendedTree :: Effect { tree :: JSX, resolve :: Effect Unit }
 foreign import mkAbortController :: Effect { signal :: Server.AbortSignal, abortAfter :: Int -> Effect Unit }
 foreign import mkSyntheticEvent :: forall r. Record r -> SyntheticEvent
+foreign import mkStatefulSyntheticEvent :: Effect SyntheticEvent
+foreign import dispatchCancelableEvent :: Element -> String -> String -> Effect Boolean
 foreign import nanNumber :: Number
 foreign import dispatchInput :: Element -> Effect Unit
 foreign import dispatchPointerCapture :: Element -> Effect Unit
@@ -514,3 +516,163 @@ main = runSpecAndExitProcess [ consoleReporter ] do
       runFn Events.deltaMode ptrEv `shouldEqual` Just 0
       runFn Events.oldState ptrEv `shouldEqual` Just "closed"
       runFn Events.newState ptrEv `shouldEqual` Just "open"
+
+    it "prevents default without stopping propagation via preventDefault and preventDefault_" do
+      res <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        calls <- Ref.new []
+        let record label = Ref.modify_ (_ <> [ label ]) calls
+        R.flushSync $ Client.renderRoot reactRoot $ R.div
+          { onSubmit: handler_ (record "parent")
+          , children:
+              [ R.form
+                  { id: "f1"
+                  , onSubmit: Events.preventDefault_ (record "f1")
+                  , children: []
+                  }
+              , R.form
+                  { id: "f2"
+                  , onSubmit: Events.preventDefault Events.type_ \_ -> record "f2-ignored"
+                  , children: []
+                  }
+              , R.form
+                  { id: "f3"
+                  , onSubmit: Events.preventDefault Events.type_ \t -> record ("f3:" <> t)
+                  , children: []
+                  }
+              ]
+          }
+        p1 <- dispatchCancelableEvent root "#f1" "submit"
+        p2 <- dispatchCancelableEvent root "#f2" "submit"
+        p3 <- dispatchCancelableEvent root "#f3" "submit"
+        Client.unmountRoot reactRoot
+        history <- Ref.read calls
+        pure { p1, p2, p3, history }
+      res.p1 `shouldEqual` true
+      res.p2 `shouldEqual` true
+      res.p3 `shouldEqual` true
+      res.history `shouldEqual` [ "f1", "parent", "f2-ignored", "parent", "f3:submit", "parent" ]
+
+    it "stops propagation without preventing default via stopPropagation and stopPropagation_" do
+      res <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        calls <- Ref.new []
+        let record label = Ref.modify_ (_ <> [ label ]) calls
+        R.flushSync $ Client.renderRoot reactRoot $ R.div
+          { onClick: handler_ (record "parent")
+          , children:
+              [ R.button
+                  { id: "b1"
+                  , onClick: Events.stopPropagation_ (record "b1")
+                  , children: []
+                  }
+              , R.button
+                  { id: "b2"
+                  , onClick: Events.stopPropagation Events.type_ \_ -> record "b2-ignored"
+                  , children: []
+                  }
+              , R.button
+                  { id: "b3"
+                  , onClick: Events.stopPropagation Events.type_ \t -> record ("b3:" <> t)
+                  , children: []
+                  }
+              ]
+          }
+        p1 <- dispatchCancelableEvent root "#b1" "click"
+        p2 <- dispatchCancelableEvent root "#b2" "click"
+        p3 <- dispatchCancelableEvent root "#b3" "click"
+        Client.unmountRoot reactRoot
+        history <- Ref.read calls
+        pure { p1, p2, p3, history }
+      res.p1 `shouldEqual` false
+      res.p2 `shouldEqual` false
+      res.p3 `shouldEqual` false
+      res.history `shouldEqual` [ "b1", "b2-ignored", "b3:click" ]
+
+    it "prevents default and stops propagation via capture and capture_ even when ignoring event args" do
+      res <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        calls <- Ref.new []
+        let record label = Ref.modify_ (_ <> [ label ]) calls
+        R.flushSync $ Client.renderRoot reactRoot $ R.div
+          { onClick: handler_ (record "parent")
+          , children:
+              [ R.button
+                  { id: "c1"
+                  , onClick: Events.capture_ (record "c1")
+                  , children: []
+                  }
+              , R.button
+                  { id: "c2"
+                  , onClick: Events.capture Events.type_ \_ -> record "c2-ignored"
+                  , children: []
+                  }
+              , R.button
+                  { id: "c3"
+                  , onClick: Events.capture syntheticEvent \e -> do
+                      prev <- Events.isDefaultPrevented e
+                      stopped <- Events.isPropagationStopped e
+                      record ("c3:" <> show prev <> ":" <> show stopped)
+                  , children: []
+                  }
+              ]
+          }
+        p1 <- dispatchCancelableEvent root "#c1" "click"
+        p2 <- dispatchCancelableEvent root "#c2" "click"
+        p3 <- dispatchCancelableEvent root "#c3" "click"
+        Client.unmountRoot reactRoot
+        history <- Ref.read calls
+        pure { p1, p2, p3, history }
+      res.p1 `shouldEqual` true
+      res.p2 `shouldEqual` true
+      res.p3 `shouldEqual` true
+      res.history `shouldEqual` [ "c1", "c2-ignored", "c3:true:true" ]
+
+    it "supports Effect-based event control primitives on SyntheticEvent" do
+      res <- withJSDOM \{ root } -> do
+        reactRoot <- Client.createRoot root
+        parentFired <- Ref.new false
+        snapshot <- Ref.new Nothing
+        R.flushSync $ Client.renderRoot reactRoot $ R.div
+          { onClick: handler_ (Ref.write true parentFired)
+          , children:
+              [ R.button
+                  { id: "eff"
+                  , onClick: handler syntheticEvent \e -> do
+                      dpBefore <- Events.isDefaultPrevented e
+                      spBefore <- Events.isPropagationStopped e
+                      Events.preventDefaultEffect e
+                      Events.stopPropagationEffect e
+                      dpAfter <- Events.isDefaultPrevented e
+                      spAfter <- Events.isPropagationStopped e
+                      Ref.write (Just { dpBefore, spBefore, dpAfter, spAfter }) snapshot
+                  , children: []
+                  }
+              ]
+          }
+        defaultPrevented <- dispatchCancelableEvent root "#eff" "click"
+        Client.unmountRoot reactRoot
+        parentCalled <- Ref.read parentFired
+        states <- Ref.read snapshot
+        pure { defaultPrevented, parentCalled, states }
+      res.defaultPrevented `shouldEqual` true
+      res.parentCalled `shouldEqual` false
+      res.states `shouldEqual` Just
+        { dpBefore: false
+        , spBefore: false
+        , dpAfter: true
+        , spAfter: true
+        }
+
+    it "preserves `this` binding for preventDefaultEffect, stopPropagationEffect, and status predicates" do
+      ev <- liftEffect mkStatefulSyntheticEvent
+      dpBefore <- liftEffect $ Events.isDefaultPrevented ev
+      spBefore <- liftEffect $ Events.isPropagationStopped ev
+      liftEffect $ runEffectFn1 (Events.preventDefault_ (pure unit)) ev
+      liftEffect $ runEffectFn1 (Events.stopPropagation_ (pure unit)) ev
+      dpAfter <- liftEffect $ Events.isDefaultPrevented ev
+      spAfter <- liftEffect $ Events.isPropagationStopped ev
+      dpBefore `shouldEqual` false
+      spBefore `shouldEqual` false
+      dpAfter `shouldEqual` true
+      spAfter `shouldEqual` true

@@ -2,6 +2,14 @@
 module React.Basic.DOM.Events
   ( capture
   , capture_
+  , preventDefault
+  , preventDefault_
+  , stopPropagation
+  , stopPropagation_
+  , preventDefaultEffect
+  , stopPropagationEffect
+  , isDefaultPrevented
+  , isPropagationStopped
   , bubbles
   , cancelable
   , compositionData
@@ -12,10 +20,6 @@ module React.Basic.DOM.Events
   , eventPhaseBubbling
   , isTrusted
   , nativeEvent
-  , preventDefault
-  , isDefaultPrevented
-  , stopPropagation
-  , isPropagationStopped
   , target
   , currentTarget
   , relatedTarget
@@ -71,27 +75,112 @@ import Prelude
 import Data.Maybe (Maybe(..))
 import Data.Nullable (toMaybe)
 import Effect (Effect)
-import Effect.Unsafe (unsafePerformEffect)
+import Effect.Uncurried (EffectFn1, mkEffectFn1, runEffectFn1)
 import React.Basic.Events (EventFn, EventHandler, SyntheticEvent, handler, unsafeEventFn)
 import Unsafe.Coerce (unsafeCoerce)
 import Web.Event.Internal.Types (Event, EventTarget)
 import Web.File.FileList (FileList)
 import Web.HTML.Event.DataTransfer (DataTransfer)
 
--- | Create a capturing\* `EventHandler` to send an action when an event occurs. For
--- | more complicated event handlers requiring `Effect`, use `handler` from `React.Basic.Events`.
+-- | Create an `EventHandler` that calls `preventDefault` and `stopPropagation`
+-- | in `Effect` before running the given `EventFn` and callback.
 -- |
--- | __\*calls `preventDefault` and `stopPropagation`__
+-- | Because the side effects run in `Effect` rather than inside a pure `EventFn`,
+-- | they cannot be dead-code-eliminated by optimizing backends such as
+-- | `purs-backend-es` even if the callback ignores its argument.
 -- |
--- | __*See also:* `update`, `capture_`, `monitor`, `React.Basic.Events`__
+-- | __*See also:* `capture_`, `preventDefault`, `stopPropagation`, `React.Basic.Events`__
 capture :: forall a. EventFn SyntheticEvent a -> (a -> Effect Unit) -> EventHandler
-capture eventFn = handler (preventDefault >>> stopPropagation >>> eventFn)
+capture eventFn cb =
+  let
+    cb' = handler eventFn cb
+  in
+    mkEffectFn1 \e -> do
+      runEffectFn1 preventDefaultImpl e
+      runEffectFn1 stopPropagationImpl e
+      runEffectFn1 cb' e
 
--- | Like `capture`, but for actions which don't need to extract information from the Event.
+-- | Like `capture`, for actions which don't need to extract information from the Event.
 -- |
--- | __*See also:* `update`, `capture`, `monitor_`__
+-- | __*See also:* `capture`, `preventDefault_`, `stopPropagation_`__
 capture_ :: Effect Unit -> EventHandler
-capture_ cb = capture identity \_ -> cb
+capture_ cb = mkEffectFn1 \e -> do
+  runEffectFn1 preventDefaultImpl e
+  runEffectFn1 stopPropagationImpl e
+  cb
+
+-- | Create an `EventHandler` that calls `preventDefault` in `Effect` before
+-- | running the given `EventFn` and callback.
+-- |
+-- | Safe under optimizing backends such as `purs-backend-es` even when the
+-- | callback ignores its argument.
+-- |
+-- | __*See also:* `preventDefault_`, `preventDefaultEffect`, `capture`__
+preventDefault :: forall a. EventFn SyntheticEvent a -> (a -> Effect Unit) -> EventHandler
+preventDefault eventFn cb =
+  let
+    cb' = handler eventFn cb
+  in
+    mkEffectFn1 \e -> do
+      runEffectFn1 preventDefaultImpl e
+      runEffectFn1 cb' e
+
+-- | Like `preventDefault`, for actions which don't need to extract information
+-- | from the Event.
+-- |
+-- | ```purs
+-- | R.form { onSubmit: preventDefault_ submitForm, children: ... }
+-- | ```
+-- |
+-- | __*See also:* `preventDefault`, `preventDefaultEffect`, `capture_`__
+preventDefault_ :: Effect Unit -> EventHandler
+preventDefault_ cb = mkEffectFn1 \e -> do
+  runEffectFn1 preventDefaultImpl e
+  cb
+
+-- | Create an `EventHandler` that calls `stopPropagation` in `Effect` before
+-- | running the given `EventFn` and callback.
+-- |
+-- | Safe under optimizing backends such as `purs-backend-es` even when the
+-- | callback ignores its argument.
+-- |
+-- | __*See also:* `stopPropagation_`, `stopPropagationEffect`, `capture`__
+stopPropagation :: forall a. EventFn SyntheticEvent a -> (a -> Effect Unit) -> EventHandler
+stopPropagation eventFn cb =
+  let
+    cb' = handler eventFn cb
+  in
+    mkEffectFn1 \e -> do
+      runEffectFn1 stopPropagationImpl e
+      runEffectFn1 cb' e
+
+-- | Like `stopPropagation`, for actions which don't need to extract information
+-- | from the Event.
+-- |
+-- | __*See also:* `stopPropagation`, `stopPropagationEffect`, `capture_`__
+stopPropagation_ :: Effect Unit -> EventHandler
+stopPropagation_ cb = mkEffectFn1 \e -> do
+  runEffectFn1 stopPropagationImpl e
+  cb
+
+-- | Call `e.preventDefault()` on a `SyntheticEvent` in `Effect`.
+-- | Useful for conditional `preventDefault` inside an `EventHandler` callback
+-- | (for example, handling specific keys in `onKeyDown`).
+preventDefaultEffect :: SyntheticEvent -> Effect Unit
+preventDefaultEffect e = runEffectFn1 preventDefaultImpl e
+
+-- | Call `e.stopPropagation()` on a `SyntheticEvent` in `Effect`.
+-- | Useful for conditional `stopPropagation` inside an `EventHandler` callback.
+stopPropagationEffect :: SyntheticEvent -> Effect Unit
+stopPropagationEffect e = runEffectFn1 stopPropagationImpl e
+
+-- | Call `e.isDefaultPrevented()` on a `SyntheticEvent` in `Effect`.
+isDefaultPrevented :: SyntheticEvent -> Effect Boolean
+isDefaultPrevented e = runEffectFn1 isDefaultPreventedImpl e
+
+-- | Call `e.isPropagationStopped()` on a `SyntheticEvent` in `Effect`.
+isPropagationStopped :: SyntheticEvent -> Effect Boolean
+isPropagationStopped e = runEffectFn1 isPropagationStoppedImpl e
 
 -- | General event fields
 
@@ -121,24 +210,6 @@ isTrusted = unsafeEventFn \e -> (unsafeCoerce e).isTrusted
 
 nativeEvent :: EventFn SyntheticEvent Event
 nativeEvent = unsafeEventFn \e -> (unsafeCoerce e).nativeEvent
-
-preventDefault :: EventFn SyntheticEvent SyntheticEvent
-preventDefault = unsafeEventFn \e -> unsafePerformEffect do
-  _ <- propagateThis (unsafeCoerce e).preventDefault e
-  pure e
-
-isDefaultPrevented :: EventFn SyntheticEvent Boolean
-isDefaultPrevented = unsafeEventFn \e -> unsafePerformEffect do
-  (unsafeCoerce e).isDefaultPrevented
-
-stopPropagation :: EventFn SyntheticEvent SyntheticEvent
-stopPropagation = unsafeEventFn \e -> unsafePerformEffect do
-  _ <- propagateThis (unsafeCoerce e).stopPropagation e
-  pure e
-
-isPropagationStopped :: EventFn SyntheticEvent Boolean
-isPropagationStopped = unsafeEventFn \e -> unsafePerformEffect do
-  (unsafeCoerce e).isPropagationStopped
 
 target :: EventFn SyntheticEvent EventTarget
 target = unsafeEventFn \e -> (unsafeCoerce e).target
@@ -299,5 +370,8 @@ clipboardData = unsafeEventFn \e -> toMaybe (unsafeCoerce e).clipboardData
 compositionData :: EventFn SyntheticEvent (Maybe String)
 compositionData = unsafeEventFn \e -> toMaybe (unsafeCoerce e).data
 
-foreign import propagateThis :: forall f t a. f -> t -> Effect a
+foreign import preventDefaultImpl :: EffectFn1 SyntheticEvent Unit
+foreign import stopPropagationImpl :: EffectFn1 SyntheticEvent Unit
+foreign import isDefaultPreventedImpl :: EffectFn1 SyntheticEvent Boolean
+foreign import isPropagationStoppedImpl :: EffectFn1 SyntheticEvent Boolean
 foreign import toValidNumber :: forall a. Maybe Number -> (Number -> Maybe Number) -> a -> Maybe Number

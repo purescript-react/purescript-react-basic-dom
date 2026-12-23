@@ -1,5 +1,17 @@
-export function propagateThis(f) {
-  return (t) => () => f.call(t);
+export function preventDefaultImpl(e) {
+  e.preventDefault();
+}
+
+export function stopPropagationImpl(e) {
+  e.stopPropagation();
+}
+
+export function isDefaultPreventedImpl(e) {
+  return e.isDefaultPrevented();
+}
+
+export function isPropagationStoppedImpl(e) {
+  return e.isPropagationStopped();
 }
 
 export function toValidNumber(nothing) {

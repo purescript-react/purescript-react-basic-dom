@@ -209,6 +209,34 @@ export function mkSyntheticEvent(obj) {
   return obj;
 }
 
+export function mkStatefulSyntheticEvent() {
+  return {
+    _defaultPrevented: false,
+    _propagationStopped: false,
+    preventDefault() {
+      this._defaultPrevented = true;
+    },
+    isDefaultPrevented() {
+      return this._defaultPrevented;
+    },
+    stopPropagation() {
+      this._propagationStopped = true;
+    },
+    isPropagationStopped() {
+      return this._propagationStopped;
+    }
+  };
+}
+
+export function dispatchCancelableEvent(root) {
+  return (sel) => (eventType) => () => {
+    const el = root.querySelector(sel);
+    const ev = new window.Event(eventType, { bubbles: true, cancelable: true });
+    el.dispatchEvent(ev);
+    return ev.defaultPrevented;
+  };
+}
+
 export const nanNumber = NaN;
 
 export function dispatchInput(root) {
