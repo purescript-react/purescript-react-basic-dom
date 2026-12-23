@@ -1,12 +1,10 @@
-import React from "react";
-
 export function mergeStyles(styles) {
   return Object.assign.apply(null, [{}].concat(styles));
 }
 
 export function unsafeCreateDOMComponent_(createElement) {
   return (el) => {
-    const flattenDataProp = (props, ref) => {
+    const flattenDataProp = (props) => {
       var data = null;
       if (props._data != null) {
         data = { _data: undefined };
@@ -21,14 +19,30 @@ export function unsafeCreateDOMComponent_(createElement) {
           aria["aria-" + entry[0]] = entry[1];
         });
       }
-      return Object.assign({ ref }, props, data, aria);
+      if (data === null && aria === null) {
+        return props;
+      }
+      return Object.assign({}, props, data, aria);
     };
     return () => {
-      const c = React.forwardRef((props, ref) =>
-        createElement(el)(flattenDataProp(props, ref))
-      );
+      const c = (props) => createElement(el)(flattenDataProp(props));
       c.displayName = el;
       return c;
+    };
+  };
+}
+
+export function callbackRef_(fn) {
+  return (node) => {
+    fn(node)();
+  };
+}
+
+export function callbackRefWithCleanup_(fn) {
+  return (node) => {
+    const cleanup = fn(node)();
+    return () => {
+      cleanup();
     };
   };
 }

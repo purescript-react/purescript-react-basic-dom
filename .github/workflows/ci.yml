@@ -9,48 +9,33 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        react: ["locked", "19.2.0"]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - name: Set up PureScript toolchain
-        uses: purescript-contrib/setup-purescript@main
+      - uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          purescript: "0.15.0"
+          node-version: "22"
+          cache: "pnpm"
 
-      - name: Cache PureScript dependencies
-        uses: actions/cache@v2
-        with:
-          key: ${{ runner.os }}-spago-${{ hashFiles('**/*.dhall') }}
-          path: |
-            .spago
-            output
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      - name: Set up Node toolchain
-        uses: actions/setup-node@v2
-        with:
-          node-version: "14.x"
+      - name: Install minimum supported React version
+        if: matrix.react != 'locked'
+        run: pnpm add --save-dev --save-exact react@${{ matrix.react }} react-dom@${{ matrix.react }}
 
-      - name: Cache NPM dependencies
-        uses: actions/cache@v2
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+      - name: Verify generated bindings
+        run: pnpm run codegen && git diff --exit-code -- src
 
-      - name: Install NPM dependencies
-        run: npm install
+      - name: Build
+        run: pnpm run build
 
-      - name: Install spago deps
-        run: npm run deps
-
-      - name: Build the project
-        run: npm run build
-
-      - name: Test the project
-        run: npm run test
+      - name: Test
+        run: pnpm run test

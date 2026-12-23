@@ -23,7 +23,6 @@
     "dir",
     "draggable",
     "encType",
-    "formAction",
     "formEncType",
     "formMethod",
     "formNoValidate",
@@ -126,7 +125,24 @@
     "unselectable",
     "useMap",
     "vocab",
-    "wmode"
+    "wmode",
+    "suppressHydrationWarning",
+    "inert",
+    "popover",
+    "enterKeyHint",
+    "part",
+    "exportparts",
+    "translate",
+    "virtualkeyboardpolicy",
+    "writingsuggestions",
+    "onAuxClick",
+    "onBeforeInput",
+    "onBeforeToggle",
+    "onReset",
+    "onResize",
+    "onScroll",
+    "onScrollEnd",
+    "onToggle"
   ],
   "a": [
     "coords",
@@ -186,7 +202,8 @@
     "onSuspend",
     "onTimeUpdate",
     "onVolumeChange",
-    "onWaiting"
+    "onWaiting",
+    "disableRemotePlayback"
   ],
   "base": [
     "href",
@@ -206,7 +223,14 @@
     "form",
     "name",
     "type",
-    "value"
+    "value",
+    "formAction",
+    "formEncType",
+    "formMethod",
+    "formNoValidate",
+    "formTarget",
+    "popoverTarget",
+    "popoverTargetAction"
   ],
   "canvas": [
     "height",
@@ -227,14 +251,17 @@
     "cite"
   ],
   "details": [
-    "open"
+    "open",
+    "name"
   ],
   "dfn": [
     "title"
   ],
   "dialog": [
     "onClose",
-    "open"
+    "open",
+    "closedby",
+    "onCancel"
   ],
   "embed": [
     "height",
@@ -289,7 +316,11 @@
     "scrolling",
     "src",
     "onLoad",
-    "width"
+    "width",
+    "allow",
+    "allowFullScreen",
+    "credentialless",
+    "referrerPolicy"
   ],
   "img": [
     "alt",
@@ -300,9 +331,15 @@
     "src",
     "width",
     "onLoad",
-    "onError"
+    "onError",
+    "crossOrigin",
+    "decoding",
+    "fetchPriority",
+    "referrerPolicy",
+    "srcSet"
   ],
   "input": [
+    "onInput",
     "accept",
     "alt",
     "autoCapitalize",
@@ -331,7 +368,14 @@
     "title",
     "type",
     "value",
-    "width"
+    "width",
+    "formAction",
+    "formEncType",
+    "formMethod",
+    "formNoValidate",
+    "formTarget",
+    "popoverTarget",
+    "popoverTargetAction"
   ],
   "ins": [
     "cite"
@@ -360,7 +404,16 @@
     "sizes",
     "target",
     "title",
-    "type"
+    "type",
+    "as",
+    "blocking",
+    "crossOrigin",
+    "disabled",
+    "fetchPriority",
+    "imageSizes",
+    "imageSrcSet",
+    "precedence",
+    "referrerPolicy"
   ],
   "map": [
     "name"
@@ -425,7 +478,12 @@
     "integrity",
     "nonce",
     "src",
-    "type"
+    "type",
+    "blocking",
+    "crossOrigin",
+    "fetchPriority",
+    "noModule",
+    "referrerPolicy"
   ],
   "select": [
     "autoComplete",
@@ -452,7 +510,10 @@
     "media",
     "nonce",
     "title",
-    "type"
+    "type",
+    "blocking",
+    "href",
+    "precedence"
   ],
   "table": [
     "summary",
@@ -465,6 +526,7 @@
     "width"
   ],
   "textarea": [
+    "onInput",
     "autoCapitalize",
     "autoComplete",
     "autoCorrect",
@@ -528,7 +590,9 @@
     "onSuspend",
     "onTimeUpdate",
     "onVolumeChange",
-    "onWaiting"
+    "onWaiting",
+    "disablePictureInPicture",
+    "disableRemotePlayback"
   ],
   "elements": {
     "html": [
@@ -621,6 +685,7 @@
       "s",
       "samp",
       "script",
+      "search",
       "section",
       "select",
       "slot",
@@ -651,5 +716,8 @@
       "video",
       "wbr"
     ]
-  }
+  },
+  "menuitem": [
+    "disabled"
+  ]
 }

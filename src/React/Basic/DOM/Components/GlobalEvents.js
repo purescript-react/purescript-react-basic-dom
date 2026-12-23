@@ -1,95 +1,23 @@
-import React from "react";
-export var _passiveSupported = null;
+import * as React from "react";
 
-function checkPassiveSupported() {
-  if (_passiveSupported == null) {
-    try {
-      window.addEventListener(
-        "test",
-        null,
-        Object.defineProperty({}, "passive", {
-          get: function() {
-            _passiveSupported = true;
-          }
-        })
-      );
-    } catch (err) {
-      _passiveSupported = false;
-    }
-  }
-  return _passiveSupported;
+export function globalEvent_(props) {
+  const { target, eventType, handler, options, child } = props;
+  const { capture, once, passive } = options;
+
+  React.useLayoutEffect(() => {
+    if (!target) return;
+    const listener = (e) => handler(e)();
+    const opts = { capture, once, passive };
+    target.addEventListener(eventType, listener, opts);
+    return () => {
+      target.removeEventListener(eventType, listener, opts);
+    };
+  }, [target, eventType, handler, capture, once, passive]);
+
+  return child;
 }
 
-function createHandler(h) {
-  return function(e) {
-    return h(e)();
-  };
-}
+globalEvent_.displayName = "GlobalEvent";
 
-function up(target, eventType, handler, options) {
-  target.addEventListener(
-    eventType,
-    handler,
-    checkPassiveSupported() ? options : options.capture
-  );
-}
-
-function down(target, eventType, handler, options) {
-  target.removeEventListener(
-    eventType,
-    handler,
-    checkPassiveSupported() ? options : options.capture
-  );
-}
-
-var GlobalEvent = function() {
-  return this;
-};
-
-GlobalEvent.prototype = Object.create(React.Component.prototype);
-
-GlobalEvent.displayName = "GlobalEvent";
-
-GlobalEvent.prototype.componentDidMount = function() {
-  this._handler = createHandler(this.props.handler);
-  up(
-    this.props.target,
-    this.props.eventType,
-    this._handler,
-    this.props.options
-  );
-};
-
-GlobalEvent.prototype.componentDidUpdate = function(prevProps) {
-  down(prevProps.target, prevProps.eventType, this._handler, prevProps.options);
-  this._handler = createHandler(this.props.handler);
-  up(
-    this.props.target,
-    this.props.eventType,
-    this._handler,
-    this.props.options
-  );
-};
-
-GlobalEvent.prototype.componentWillUnmount = function() {
-  down(
-    this.props.target,
-    this.props.eventType,
-    this._handler,
-    this.props.options
-  );
-};
-
-GlobalEvent.prototype.render = function() {
-  return this.props.child;
-};
-
-export {GlobalEvent as globalEvent_};
-
-export var unsafeWindowEventTarget = (function() {
-  if (typeof window === "undefined") {
-    return undefined;
-  } else {
-    return window;
-  }
-})();
+export const unsafeWindowEventTarget =
+  typeof window === "undefined" ? undefined : window;

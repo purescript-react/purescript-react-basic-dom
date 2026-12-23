@@ -1,37 +1,41 @@
 {
   "name": "purescript-react-basic-dom",
-  "version": "0.0.0",
-  "description": "Dev deps for purescript-react-basic-dom",
-  "main": "index.js",
+  "version": "8.0.0",
+  "description": "DOM modules for purescript-react-basic (React 19)",
+  "type": "module",
+  "packageManager": "pnpm@10.7.1",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lumihq/purescript-react-basic-dom.git"
+    "url": "git+https://github.com/purescript-react/purescript-react-basic-dom.git"
   },
-  "author": "",
-  "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/lumihq/purescript-react-basic-dom/issues"
+    "url": "https://github.com/purescript-react/purescript-react-basic-dom/issues"
   },
-  "homepage": "https://github.com/lumihq/purescript-react-basic-dom#readme",
-  "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+  "homepage": "https://github.com/purescript-react/purescript-react-basic-dom#readme",
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "bower": "^1.8.12",
-    "npm-run-all": "^4.1.5",
-    "pulp": "^16.0.1",
-    "purescript": "^0.15.4",
-    "spago": "^0.20.9"
+    "jsdom": "^26.0.0",
+    "purescript": "^0.15.17",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "spago": "^1.0.6",
+    "svg-element-attributes": "^2.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "purescript",
+      "spago"
+    ]
   },
   "scripts": {
-    "deps": "run-s deps:*",
-    "deps:spago": "spago install",
-    "deps:pulp": "bower install",
-    "build": "run-s build:*",
-    "build:spago": "spago build",
-    "build:pulp": "pulp build -o output-pulp",
-    "clean": "rm -rf .spago bower_components output output-pulp node_modules .pulp-cache .psci_modules",
-    "test": "spago -x test.dhall test"
+    "build": "spago build --pedantic-packages",
+    "test": "spago test",
+    "docs": "spago docs",
+    "codegen": "node ./codegen/index.js",
+    "clean": "rm -rf .spago output generated-docs"
   }
 }
